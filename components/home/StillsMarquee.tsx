@@ -23,16 +23,16 @@ export function StillsMarquee() {
     <section
       data-header-theme="light"
       aria-label="Selected Cinema Stills Gallery"
-      className="overflow-hidden bg-white py-20 text-[#0C0C0C] md:py-28"
+      className="overflow-hidden bg-[#F2EFE6] py-20 text-[#101010] md:py-28"
     >
       <div className="mx-auto mb-12 flex max-w-[1360px] flex-col items-center px-6 text-center">
-        <p className="text-[11px] font-semibold tracking-[0.28em] text-[#E59A3C] uppercase">
+        <p className="text-[11px] font-semibold tracking-[0.28em] text-[#4F5D34] uppercase">
           SELECTED STILLS &amp; FRAMES
         </p>
-        <h2 className="font-display mt-2 text-[52px] leading-[0.9] uppercase text-[#0C0C0C] md:text-[74px]">
+        <h2 className="font-display mt-2 text-[30px] leading-[0.98] font-bold uppercase text-[#101010] md:text-[42px]">
           CAPTURED ON SET
         </h2>
-        <p className="mt-2 text-xs font-medium tracking-wide text-[#555555] md:text-sm">
+        <p className="mt-2 text-xs font-medium tracking-wide text-[#292929]/80 md:text-sm">
           Hover any frame to pause • Click to explore full gallery
         </p>
       </div>
@@ -56,7 +56,7 @@ export function StillsMarquee() {
                   <Link
                     key={`${row.id}-${still.id}-${idx}`}
                     href={`/work?category=${still.category}`}
-                    className="group relative mx-2.5 block h-[220px] w-[260px] shrink-0 overflow-hidden rounded-[12px] border border-black/10 bg-[#F3F3F3] sm:h-[260px] sm:w-[320px] md:mx-3 md:h-[300px] md:w-[360px]"
+                    className="group relative mx-2.5 block h-[220px] w-[260px] shrink-0 overflow-hidden rounded-[12px] border border-[#101010]/10 bg-[#292929]/10 sm:h-[260px] sm:w-[320px] md:mx-3 md:h-[300px] md:w-[360px]"
                   >
                     <Image
                       src={still.src}
@@ -65,8 +65,8 @@ export function StillsMarquee() {
                       sizes="(max-width: 768px) 260px, 360px"
                       className="object-cover transition-transform duration-500 group-hover:scale-105"
                     />
-                    <div className="absolute inset-0 flex items-end bg-gradient-to-t from-black/75 via-transparent to-transparent p-4 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-                      <span className="text-xs font-medium tracking-wide text-white">
+                    <div className="absolute inset-0 flex items-end bg-gradient-to-t from-[#101010]/80 via-transparent to-transparent p-4 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                      <span className="text-xs font-medium tracking-wide text-[#F2EFE6]">
                         {still.caption}
                       </span>
                     </div>

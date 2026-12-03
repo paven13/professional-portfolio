@@ -1,41 +1,46 @@
 import type { Metadata } from "next";
-import { Six_Caps, Poppins } from "next/font/google";
+import { Bebas_Neue, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { siteContent } from "@/data/content";
 import { SmoothScrollProvider } from "@/components/SmoothScrollProvider";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 
-const sixCaps = Six_Caps({
+const bebasNeue = Bebas_Neue({
   weight: "400",
   subsets: ["latin"],
-  variable: "--font-six-caps",
+  variable: "--font-bebas",
   display: "swap",
 });
 
-const poppins = Poppins({
-  weight: ["400", "500", "600"],
+const plusJakarta = Plus_Jakarta_Sans({
+  weight: ["400", "500", "600", "700"],
   subsets: ["latin"],
-  variable: "--font-poppins",
+  variable: "--font-jakarta",
   display: "swap",
 });
 
 const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL || "https://arrshan-cinematographer.vercel.app";
+  process.env.NEXT_PUBLIC_SITE_URL || "https://varviz-studio.vercel.app";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
     default: siteContent.seo.title,
-    template: "%s | ARRSHAN — Cinematographer",
+    template: "%s | VARVIZ — Visual Production Studio",
   },
   description: siteContent.seo.description,
+  icons: {
+    icon: "/assets/logo/varviz-mark-dark.jpg",
+    apple: "/assets/logo/varviz-mark-light.jpg",
+  },
   keywords: [
-    "Arrshan Cinematographer",
-    "Freelance Cinematographer Erode",
-    "Cinematographer Coimbatore",
+    "VARVIZ",
+    "VARVIZ Studio",
+    "Visual Production Studio Erode",
+    "Cinematography Studio Coimbatore",
     "Brand Films Tamil Nadu",
-    "Commercial Videographer",
+    "Commercial Video Production",
     "Wedding Cinematography India",
     "Automotive Rolling Shots",
   ],
@@ -51,7 +56,7 @@ export const metadata: Metadata = {
         url: siteContent.seo.ogImage,
         width: 1200,
         height: 630,
-        alt: "Arrshan — Freelance Cinematographer portfolio preview",
+        alt: "VARVIZ — Visual Production & Creative Studio preview",
       },
     ],
   },
@@ -71,13 +76,13 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${sixCaps.variable} ${poppins.variable}`}
+      className={`${bebasNeue.variable} ${plusJakarta.variable}`}
       suppressHydrationWarning
     >
-      <body className="bg-[#0C0C0C] text-white antialiased selection:bg-[#E59A3C] selection:text-[#0C0C0C]">
+      <body className="bg-[#101010] text-[#F2EFE6] antialiased selection:bg-[#4F5D34] selection:text-[#F2EFE6]">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-[#E59A3C] focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-[#0C0C0C]"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-[#4F5D34] focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-[#F2EFE6]"
         >
           Skip to main content
         </a>

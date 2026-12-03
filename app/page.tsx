@@ -1,17 +1,15 @@
 import { HeroSection } from "@/components/home/HeroSection";
 import { FeaturedOverlapGallery } from "@/components/home/FeaturedOverlapGallery";
-import { ShowreelSection } from "@/components/home/ShowreelSection";
 import { IntroAndSkills } from "@/components/home/IntroAndSkills";
-import { StillsMarquee } from "@/components/home/StillsMarquee";
+import { BrandsSection } from "@/components/home/BrandsSection";
 
 export default function HomePage() {
   return (
     <>
       <HeroSection />
       <FeaturedOverlapGallery />
-      <ShowreelSection />
       <IntroAndSkills />
-      <StillsMarquee />
+      <BrandsSection />
     </>
   );
 }

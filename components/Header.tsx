@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
@@ -8,46 +9,20 @@ import { siteContent } from "@/data/content";
 import { RollingLink } from "./RollingUI";
 
 function BrandLogo({ isLight }: { isLight: boolean }) {
-  const textColor = isLight ? "#0C0C0C" : "#FFFFFF";
-  const subColor = isLight ? "#555555" : "#999999";
-
   return (
-    <span className="inline-flex items-center gap-2.5 select-none">
-      <svg
-        width="30"
-        height="22"
-        viewBox="0 0 30 22"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        aria-hidden="true"
-        className="transition-colors duration-300"
-      >
-        <rect
-          x="1"
-          y="1"
-          width="28"
-          height="20"
-          rx="2.5"
-          stroke={textColor}
-          strokeWidth="1.6"
-        />
-        <circle cx="15" cy="11" r="4.5" stroke="#E59A3C" strokeWidth="1.6" />
-        <circle cx="24" cy="5.5" r="1.2" fill="#E59A3C" />
-      </svg>
-      <span className="flex flex-col leading-none">
-        <span
-          className={`text-[15px] font-semibold tracking-[0.22em] transition-colors duration-300`}
-          style={{ color: textColor }}
-        >
-          ARRSHAN
-        </span>
-        <span
-          className="text-[9px] font-medium tracking-[0.28em] uppercase transition-colors duration-300"
-          style={{ color: subColor }}
-        >
-          CINEMATOGRAPHER
-        </span>
-      </span>
+    <span className="inline-flex items-center select-none">
+      <Image
+        src={
+          isLight
+            ? "/assets/logo/varviz-mark-light.jpg"
+            : "/assets/logo/varviz-mark-dark.jpg"
+        }
+        alt="VARVIZ"
+        width={38}
+        height={38}
+        priority
+        className="h-9 w-9 rounded-full object-cover ring-1 ring-[#292929]/50 transition-transform duration-200 hover:scale-105"
+      />
     </span>
   );
 }
@@ -111,15 +86,15 @@ export function Header() {
         className={`fixed top-0 left-0 right-0 z-50 h-[84px] transition-colors duration-300 ${
           hasScrolled && !mobileMenuOpen
             ? effectiveLight
-              ? "bg-white/85 backdrop-blur-md border-b border-black/5"
-              : "bg-[#0C0C0C]/75 backdrop-blur-md border-b border-white/5"
+              ? "bg-[#F2EFE6]/85 backdrop-blur-md border-b border-[#101010]/10"
+              : "bg-[#101010]/80 backdrop-blur-md border-b border-[#292929]"
             : "bg-transparent"
         }`}
       >
         <div className="mx-auto flex h-full max-w-[1440px] items-center justify-between px-5 md:px-10">
           <Link
             href="/"
-            aria-label="Arrshan Cinematographer — Home"
+            aria-label="VARVIZ — Home"
             className="relative z-50 inline-flex items-center"
           >
             <BrandLogo isLight={effectiveLight} />
@@ -128,25 +103,39 @@ export function Header() {
           {/* Desktop Navigation */}
           <nav
             aria-label="Primary Navigation"
-            className="hidden items-center gap-10 md:flex [&:has(a:hover)_a:not(:hover)]:opacity-40 [&:has(a:focus-visible)_a:not(:focus-visible)]:opacity-40"
+            className="hidden items-center gap-5 md:flex lg:gap-7 [&:has(a:hover)_a:not(:hover)]:opacity-40 [&:has(a:focus-visible)_a:not(:focus-visible)]:opacity-40"
           >
-            {siteContent.navLinks.map((item) => {
+            {siteContent.navLinks.map((item, idx) => {
               const isActive =
-                item.href === "/"
+                !item.href.includes("#") &&
+                (item.href === "/"
                   ? pathname === "/"
-                  : pathname.startsWith(item.href);
+                  : pathname.startsWith(item.href));
               return (
-                <RollingLink
-                  key={item.href}
-                  href={item.href}
-                  label={item.label}
-                  active={isActive}
-                  className={`transition-[color,opacity] duration-200 ${
-                    effectiveLight
-                      ? "text-[#0C0C0C] hover:text-[#0C0C0C]"
-                      : "text-white hover:text-white"
-                  }`}
-                />
+                <React.Fragment key={item.label}>
+                  {idx > 0 && (
+                    <span
+                      aria-hidden="true"
+                      className={`select-none text-xs ${
+                        effectiveLight ? "text-[#101010]/35" : "text-[#F2EFE6]/35"
+                      }`}
+                    >
+                      ·
+                    </span>
+                  )}
+                  <RollingLink
+                    href={item.href}
+                    label={item.label}
+                    active={isActive}
+                    className={`transition-[color,opacity] duration-200 ${
+                      item.bold ? "font-semibold" : "font-normal"
+                    } ${
+                      effectiveLight
+                        ? "text-[#101010] hover:text-[#101010]"
+                        : "text-[#F2EFE6] hover:text-[#F2EFE6]"
+                    }`}
+                  />
+                </React.Fragment>
               );
             })}
           </nav>
@@ -162,12 +151,12 @@ export function Header() {
           >
             <span
               className={`block h-[1.5px] w-6 transition-all duration-300 ${
-                effectiveLight ? "bg-[#0C0C0C]" : "bg-white"
+                effectiveLight ? "bg-[#101010]" : "bg-[#F2EFE6]"
               } ${mobileMenuOpen ? "translate-y-[3.75px] rotate-45" : ""}`}
             />
             <span
               className={`block h-[1.5px] w-6 transition-all duration-300 ${
-                effectiveLight ? "bg-[#0C0C0C]" : "bg-white"
+                effectiveLight ? "bg-[#101010]" : "bg-[#F2EFE6]"
               } ${mobileMenuOpen ? "-translate-y-[3.75px] -rotate-45" : ""}`}
             />
           </button>
@@ -186,14 +175,15 @@ export function Header() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25 }}
-            className="fixed inset-0 z-40 flex flex-col justify-between bg-[#0C0C0C] px-6 pt-28 pb-10 md:hidden"
+            className="fixed inset-0 z-40 flex flex-col justify-between bg-[#101010] px-6 pt-28 pb-10 md:hidden"
           >
             <nav aria-label="Mobile Navigation Links" className="flex flex-col gap-3">
               {siteContent.navLinks.map((item, idx) => {
                 const isActive =
-                  item.href === "/"
+                  !item.href.includes("#") &&
+                  (item.href === "/"
                     ? pathname === "/"
-                    : pathname.startsWith(item.href);
+                    : pathname.startsWith(item.href));
                 return (
                   <motion.div
                     key={item.href}
@@ -204,10 +194,10 @@ export function Header() {
                     <Link
                       href={item.href}
                       onClick={() => setMobileMenuOpen(false)}
-                      className={`font-display block text-[64px] leading-[0.95] tracking-wider uppercase transition-colors ${
+                      className={`font-display block text-[32px] leading-[1.08] font-bold tracking-tight uppercase transition-colors ${
                         isActive
-                          ? "text-[#E59A3C]"
-                          : "text-white hover:text-[#E59A3C]"
+                          ? "text-[#4F5D34]"
+                          : "text-[#F2EFE6] hover:text-[#4F5D34]"
                       }`}
                     >
                       {item.label}
@@ -217,8 +207,8 @@ export function Header() {
               })}
             </nav>
 
-            <div className="border-t border-white/10 pt-6 text-xs text-[#999999]">
-              <p className="mb-2 uppercase tracking-[0.2em] text-white/60">
+            <div className="border-t border-[#292929] pt-6 text-xs text-[#F2EFE6]/60">
+              <p className="mb-2 uppercase tracking-[0.2em] text-[#F2EFE6]/60">
                 {siteContent.brand.location}
               </p>
               <div className="flex items-center gap-5">
@@ -226,14 +216,14 @@ export function Header() {
                   href={siteContent.brand.instagramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-white underline underline-offset-4 hover:text-[#E59A3C]"
+                  className="text-[#F2EFE6] underline underline-offset-4 hover:text-[#4F5D34]"
                 >
                   {siteContent.brand.instagramHandle}
                 </a>
                 <Link
                   href="/contact"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="text-[#E59A3C] underline underline-offset-4"
+                  className="text-[#F2EFE6] underline decoration-[#4F5D34] underline-offset-4"
                 >
                   Book a Shoot
                 </Link>

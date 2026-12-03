@@ -8,10 +8,8 @@ import {
   ArrowUpRight,
   ChevronLeft,
   ChevronRight,
-  MapPin,
   X,
 } from "lucide-react";
-import { InstagramIcon } from "@/components/BrandIcons";
 import { StretchDisplayText } from "@/components/StretchDisplayText";
 import { siteContent, type CategorySlug, type WorkItem } from "@/data/content";
 
@@ -67,17 +65,17 @@ export function WorkGalleryClient() {
   }, [selectedItem, navigateModal]);
 
   return (
-    <div data-header-theme="dark" className="min-h-screen bg-[#0C0C0C] text-white">
+    <div data-header-theme="dark" className="min-h-screen bg-[#101010] text-[#F2EFE6]">
       {/* Editorial Header */}
       <section className="mx-auto max-w-[1360px] px-5 pt-32 pb-10 md:px-10 md:pt-40 md:pb-14">
-        <p className="text-[11px] font-medium tracking-[0.28em] text-[#E59A3C] uppercase">
+        <p className="inline-flex items-center rounded-full bg-[#4F5D34] px-3 py-0.5 text-[11px] font-medium tracking-[0.28em] text-[#F2EFE6] uppercase">
           SELECTED ARCHIVE
         </p>
         <div className="mt-2 flex flex-col justify-between gap-6 md:flex-row md:items-end">
-          <h1 className="font-display text-[clamp(4.5rem,14vw,10.5rem)] leading-[0.86] uppercase text-white">
+          <h1 className="font-display text-[clamp(3rem,8vw,6rem)] leading-[0.94] font-normal uppercase tracking-[0.04em] text-[#F2EFE6]">
             <StretchDisplayText text="WORK" />
           </h1>
-          <p className="max-w-[440px] text-sm leading-relaxed text-[#999999]">
+          <p className="max-w-[440px] text-sm leading-relaxed text-[#F2EFE6]/65">
             Curated frames across short films, brand commercials, weddings,
             music videos, automotive rollers, and studio content.
           </p>
@@ -87,7 +85,7 @@ export function WorkGalleryClient() {
         <div
           role="tablist"
           aria-label="Filter projects by category"
-          className="mt-10 flex flex-wrap gap-2.5 border-y border-white/10 py-5"
+          className="mt-10 flex flex-wrap gap-2.5 border-y border-[#292929] py-5"
         >
           {siteContent.workCategories.map((cat) => {
             const isSelected = activeCategory === cat.slug;
@@ -100,8 +98,8 @@ export function WorkGalleryClient() {
                 onClick={() => handleCategoryChange(cat.slug)}
                 className={`rounded-full px-4 py-2 text-xs font-medium tracking-wider uppercase transition-all duration-200 ${
                   isSelected
-                    ? "bg-[#E59A3C] text-[#0C0C0C]"
-                    : "border border-white/15 bg-transparent text-white/80 hover:border-white/50 hover:text-white"
+                    ? "bg-[#4F5D34] text-[#F2EFE6]"
+                    : "border border-[#292929] bg-[#292929]/40 text-[#F2EFE6]/80 hover:border-[#4F5D34] hover:text-[#F2EFE6]"
                 }`}
               >
                 {cat.label}
@@ -126,7 +124,7 @@ export function WorkGalleryClient() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.96 }}
                 transition={{ duration: 0.3 }}
-                className="group flex flex-col overflow-hidden rounded-[10px] border border-white/10 bg-[#141414]"
+                className="group flex flex-col overflow-hidden rounded-[10px] border border-[#292929] bg-[#292929]/45"
               >
                 <button
                   type="button"
@@ -144,19 +142,19 @@ export function WorkGalleryClient() {
                   />
                   <div
                     aria-hidden="true"
-                    className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent opacity-70 transition-opacity duration-300 group-hover:opacity-90"
+                    className="absolute inset-0 bg-gradient-to-t from-[#101010]/80 via-[#101010]/15 to-transparent opacity-70 transition-opacity duration-300 group-hover:opacity-90"
                   />
-                  <span className="absolute top-4 left-4 rounded-full border border-white/20 bg-black/55 px-3 py-1 text-[10px] font-medium tracking-[0.2em] text-white uppercase backdrop-blur-sm">
+                  <span className="absolute top-4 left-4 rounded-full border border-[#F2EFE6]/20 bg-[#101010]/65 px-3 py-1 text-[10px] font-medium tracking-[0.2em] text-[#F2EFE6] uppercase backdrop-blur-sm">
                     {item.categoryLabel}
                   </span>
-                  <span className="absolute right-4 bottom-4 inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/25 bg-black/55 text-white transition-colors duration-300 group-hover:border-[#E59A3C] group-hover:bg-[#E59A3C] group-hover:text-[#0C0C0C]">
+                  <span className="absolute right-4 bottom-4 inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#F2EFE6]/25 bg-[#101010]/65 text-[#F2EFE6] transition-colors duration-300 group-hover:border-[#4F5D34] group-hover:bg-[#4F5D34] group-hover:text-[#F2EFE6]">
                     <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                   </span>
                 </button>
 
                 <div className="flex flex-1 flex-col justify-between p-5">
                   <div>
-                    <h2 className="text-base font-medium text-white transition-colors group-hover:text-[#E59A3C]">
+                    <h2 className="text-base font-medium text-[#F2EFE6] transition-colors group-hover:text-[#F2EFE6]">
                       <button
                         type="button"
                         onClick={() => setSelectedItem(item)}
@@ -165,14 +163,14 @@ export function WorkGalleryClient() {
                         {item.title}
                       </button>
                     </h2>
-                    <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-[#999999]">
+                    <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-[#F2EFE6]/65">
                       {item.summary}
                     </p>
                   </div>
 
-                  <div className="mt-4 flex items-center justify-between border-t border-white/10 pt-3 text-[11px] text-[#777777]">
+                  <div className="mt-4 flex items-center justify-between border-t border-[#292929] pt-3 text-[11px] text-[#F2EFE6]/50">
                     <span className="truncate">{item.client}</span>
-                    <span className="shrink-0 text-white/60">{item.role}</span>
+                    <span className="shrink-0 text-[#F2EFE6]/70">{item.role}</span>
                   </div>
                 </div>
               </motion.article>
@@ -192,7 +190,7 @@ export function WorkGalleryClient() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setSelectedItem(null)}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/88 p-4 backdrop-blur-md md:p-8"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-[#101010]/90 p-4 backdrop-blur-md md:p-8"
           >
             <motion.div
               initial={{ opacity: 0, y: 20, scale: 0.98 }}
@@ -200,118 +198,59 @@ export function WorkGalleryClient() {
               exit={{ opacity: 0, y: 12, scale: 0.98 }}
               transition={{ duration: 0.25 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative grid max-h-[90vh] w-full max-w-[1060px] grid-cols-1 overflow-y-auto rounded-[12px] border border-white/15 bg-[#121212] md:grid-cols-12"
+              className="relative w-full max-w-[460px] overflow-hidden rounded-[12px] border border-[#292929] bg-[#101010] shadow-2xl"
             >
-              {/* Close & Prev/Next controls */}
+              {/* Close button */}
               <button
                 type="button"
                 onClick={() => setSelectedItem(null)}
-                aria-label="Close project detail"
-                className="absolute top-4 right-4 z-20 flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-black/70 text-white hover:border-[#E59A3C] hover:text-[#E59A3C]"
+                aria-label="Close video"
+                className="absolute top-3 right-3 z-20 flex h-10 w-10 items-center justify-center rounded-full border border-[#292929] bg-[#101010]/80 text-[#F2EFE6] hover:border-[#4F5D34] hover:bg-[#4F5D34]"
               >
                 <X className="h-4 w-4" />
               </button>
 
-              {/* Left Visual */}
-              <div className="relative aspect-[4/3] w-full bg-black md:col-span-7 md:aspect-auto md:min-h-[460px]">
-                <Image
-                  src={selectedItem.image}
-                  alt={selectedItem.alt}
-                  fill
-                  sizes="(max-width: 768px) 95vw, 620px"
-                  className="object-cover"
-                />
+              {/* Video Player */}
+              <div className="relative flex aspect-[9/16] max-h-[85vh] w-full items-center justify-center bg-[#101010]">
+                {selectedItem.videoUrl ? (
+                  <video
+                    key={selectedItem.videoUrl}
+                    src={selectedItem.videoUrl}
+                    poster={selectedItem.image}
+                    controls
+                    autoPlay
+                    playsInline
+                    className="h-full w-full bg-[#101010] object-contain"
+                  />
+                ) : (
+                  <Image
+                    src={selectedItem.image}
+                    alt={selectedItem.alt}
+                    fill
+                    sizes="(max-width: 768px) 95vw, 460px"
+                    className="object-cover"
+                  />
+                )}
                 {filteredItems.length > 1 && (
-                  <div className="absolute inset-x-4 bottom-4 flex justify-between">
+                  <div className="pointer-events-none absolute inset-x-3 top-1/2 flex -translate-y-1/2 justify-between">
                     <button
                       type="button"
                       onClick={() => navigateModal(-1)}
-                      aria-label="Previous project"
-                      className="flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-black/65 text-white hover:border-[#E59A3C] hover:text-[#E59A3C]"
+                      aria-label="Previous video"
+                      className="pointer-events-auto flex h-10 w-10 items-center justify-center rounded-full border border-[#F2EFE6]/25 bg-[#101010]/75 text-[#F2EFE6] hover:border-[#4F5D34] hover:bg-[#4F5D34]"
                     >
                       <ChevronLeft className="h-4 w-4" />
                     </button>
                     <button
                       type="button"
                       onClick={() => navigateModal(1)}
-                      aria-label="Next project"
-                      className="flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-black/65 text-white hover:border-[#E59A3C] hover:text-[#E59A3C]"
+                      aria-label="Next video"
+                      className="pointer-events-auto flex h-10 w-10 items-center justify-center rounded-full border border-[#F2EFE6]/25 bg-[#101010]/75 text-[#F2EFE6] hover:border-[#4F5D34] hover:bg-[#4F5D34]"
                     >
                       <ChevronRight className="h-4 w-4" />
                     </button>
                   </div>
                 )}
-              </div>
-
-              {/* Right Details */}
-              <div className="flex flex-col justify-between p-6 md:col-span-5 md:p-8">
-                <div>
-                  <span className="inline-block rounded-full border border-[#E59A3C]/40 bg-[#E59A3C]/10 px-3 py-1 text-[10px] font-medium tracking-[0.2em] text-[#E59A3C] uppercase">
-                    {selectedItem.categoryLabel}
-                  </span>
-                  <h2 className="mt-4 text-xl font-semibold text-white md:text-2xl">
-                    {selectedItem.title}
-                  </h2>
-                  <p className="mt-3 text-sm leading-relaxed text-[#A3A3A3]">
-                    {selectedItem.summary}
-                  </p>
-
-                  <dl className="mt-6 space-y-3 border-t border-white/10 pt-5 text-xs">
-                    <div className="flex justify-between gap-4">
-                      <dt className="text-[#777777] uppercase">Client</dt>
-                      <dd className="text-right font-medium text-white">
-                        {selectedItem.client}
-                      </dd>
-                    </div>
-                    <div className="flex justify-between gap-4">
-                      <dt className="text-[#777777] uppercase">Role</dt>
-                      <dd className="text-right font-medium text-white">
-                        {selectedItem.role}
-                      </dd>
-                    </div>
-                    <div className="flex justify-between gap-4">
-                      <dt className="text-[#777777] uppercase">Location</dt>
-                      <dd className="inline-flex items-center gap-1 text-right font-medium text-white">
-                        <MapPin className="h-3 w-3 text-[#E59A3C]" aria-hidden="true" />
-                        {selectedItem.location}
-                      </dd>
-                    </div>
-                    <div className="flex justify-between gap-4">
-                      <dt className="text-[#777777] uppercase">Tech / Rig</dt>
-                      <dd className="text-right text-white/85">
-                        {selectedItem.cameraSpecs}
-                      </dd>
-                    </div>
-                  </dl>
-
-                  <p className="mt-5 rounded-md border border-dashed border-white/15 bg-white/[0.03] px-3 py-2 text-[11px] text-[#E59A3C]">
-                    {selectedItem.placeholderNote}
-                  </p>
-                </div>
-
-                <div className="mt-6 flex flex-wrap gap-3 pt-4">
-                  {selectedItem.instagramUrl && (
-                    <a
-                      href={selectedItem.instagramUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 rounded-full bg-[#E59A3C] px-5 py-2.5 text-xs font-semibold tracking-wider text-[#0C0C0C] uppercase transition-opacity hover:opacity-90"
-                    >
-                      <InstagramIcon className="h-3.5 w-3.5" />
-                      <span>View on Instagram</span>
-                    </a>
-                  )}
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setSelectedItem(null);
-                      router.push("/contact");
-                    }}
-                    className="rounded-full border border-white/25 px-5 py-2.5 text-xs font-medium tracking-wider text-white uppercase hover:border-[#E59A3C] hover:text-[#E59A3C]"
-                  >
-                    Book Similar Shoot
-                  </button>
-                </div>
               </div>
             </motion.div>
           </motion.div>

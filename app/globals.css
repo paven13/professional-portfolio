@@ -1,70 +1,74 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-display: var(--font-six-caps), sans-serif;
-  --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
-  --color-obsidian: #0c0c0c;
-  --color-charcoal: #151515;
-  --color-amber-tungsten: #e59a3c;
-  --color-muted: #999999;
+  --font-display: var(--font-bebas), sans-serif;
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --color-obsidian: #101010;
+  --color-charcoal: #292929;
+  --color-amber-tungsten: #4f5d34;
+  --color-muted: #a8a59c;
+  --color-midnight: #101010;
+  --color-matte-grey: #292929;
+  --color-ivory: #f2efe6;
+  --color-deep-olive: #4f5d34;
 }
 
 :root {
   color-scheme: dark;
-  --bg-dark: #0c0c0c;
-  --bg-light: #ffffff;
-  --accent: #e59a3c;
+  --bg-dark: #101010;
+  --bg-surface: #292929;
+  --bg-light: #f2efe6;
+  --accent: #4f5d34;
 }
 
 html {
-  background-color: #0c0c0c;
-  color: #ffffff;
+  background-color: #101010;
+  color: #f2efe6;
   scroll-behavior: auto;
 }
 
 body {
-  background-color: #0c0c0c;
-  color: #ffffff;
-  font-family: var(--font-poppins), system-ui, sans-serif;
+  background-color: #101010;
+  color: #f2efe6;
+  font-family: var(--font-jakarta), system-ui, sans-serif;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 ::selection {
-  background-color: #e59a3c;
-  color: #0c0c0c;
+  background-color: #4f5d34;
+  color: #f2efe6;
 }
 
 .font-display {
-  font-family: var(--font-six-caps), sans-serif;
-  letter-spacing: 0.018em;
+  font-family: var(--font-bebas), sans-serif;
+  letter-spacing: 0.03em;
 }
 
-/* Signature flolapo-inspired vertical rolling text hover */
-.rolling-wrap {
+/* Editorial sliding underline hover for nav & footer links */
+.link-underline {
   position: relative;
   display: inline-flex;
-  align-items: flex-start;
-  overflow: hidden;
-  line-height: 1.2;
+  align-items: center;
 }
 
-.rolling-inner {
-  display: inline-flex;
-  flex-direction: column;
-  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: transform;
+.link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  width: 100%;
+  height: 1.5px;
+  background-color: #4f5d34;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.rolling-inner > span {
-  display: block;
-  flex-shrink: 0;
-}
-
-.rolling-trigger:hover .rolling-inner,
-.rolling-trigger:focus-visible .rolling-inner {
-  transform: translateY(-50%);
+.rolling-trigger:hover .link-underline::after,
+.rolling-trigger:focus-visible .link-underline::after {
+  transform: scaleX(1);
 }
 
 /* Pinned Skills vertical fade mask */
@@ -135,18 +139,14 @@ button:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-  outline: 2px solid #e59a3c;
+  outline: 2px solid #4f5d34;
   outline-offset: 3px;
 }
 
 /* Respect prefers-reduced-motion */
 @media (prefers-reduced-motion: reduce) {
-  .rolling-inner {
+  .link-underline::after {
     transition: none;
-  }
-  .rolling-trigger:hover .rolling-inner,
-  .rolling-trigger:focus-visible .rolling-inner {
-    transform: none;
   }
   .marquee-track-left,
   .marquee-track-right {

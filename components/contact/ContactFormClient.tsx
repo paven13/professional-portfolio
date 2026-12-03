@@ -72,17 +72,17 @@ export function ContactFormClient() {
   return (
     <div
       data-header-theme="dark"
-      className="min-h-screen bg-[#0C0C0C] px-5 pt-32 pb-24 text-white md:px-10 md:pt-40 md:pb-32"
+      className="min-h-screen bg-[#101010] px-5 pt-32 pb-24 text-[#F2EFE6] md:px-10 md:pt-40 md:pb-32"
     >
       <div className="mx-auto max-w-[1040px]">
         <div className="text-center">
-          <p className="text-[11px] font-medium tracking-[0.28em] text-[#E59A3C] uppercase">
+          <p className="inline-flex items-center rounded-full bg-[#4F5D34] px-3 py-0.5 text-[11px] font-medium tracking-[0.28em] text-[#F2EFE6] uppercase">
             {siteContent.contact.eyebrow}
           </p>
-          <h1 className="font-display mt-2 text-[clamp(4rem,13vw,9.5rem)] leading-[0.88] uppercase text-white">
+          <h1 className="font-display mt-2 text-[clamp(2.5rem,6.5vw,4.8rem)] leading-[0.96] font-normal uppercase tracking-[0.04em] text-[#F2EFE6]">
             <StretchDisplayText text={siteContent.contact.headline} />
           </h1>
-          <p className="mx-auto mt-4 max-w-[580px] text-sm leading-relaxed text-[#999999]">
+          <p className="mx-auto mt-4 max-w-[580px] text-sm leading-relaxed text-[#F2EFE6]/65">
             {siteContent.contact.subcopy}
           </p>
         </div>
@@ -93,7 +93,7 @@ export function ContactFormClient() {
             href={siteContent.contact.whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2.5 rounded-full bg-[#E59A3C] px-6 py-3 text-xs font-semibold tracking-wider text-[#0C0C0C] uppercase transition-opacity hover:opacity-90"
+            className="inline-flex items-center gap-2.5 rounded-full bg-[#4F5D34] px-6 py-3 text-xs font-semibold tracking-wider text-[#F2EFE6] uppercase transition-opacity hover:opacity-90"
           >
             <MessageCircle className="h-4 w-4" aria-hidden="true" />
             <span>WhatsApp {siteContent.contact.phoneDisplay}</span>
@@ -101,7 +101,7 @@ export function ContactFormClient() {
 
           <a
             href={siteContent.contact.emailHref}
-            className="inline-flex items-center gap-2.5 rounded-full border border-white/20 px-6 py-3 text-xs font-medium tracking-wider text-white uppercase transition-colors hover:border-[#E59A3C] hover:text-[#E59A3C]"
+            className="inline-flex items-center gap-2.5 rounded-full border border-[#292929] bg-[#292929]/50 px-6 py-3 text-xs font-medium tracking-wider text-[#F2EFE6] uppercase transition-colors hover:border-[#4F5D34] hover:bg-[#4F5D34]"
           >
             <Mail className="h-4 w-4" aria-hidden="true" />
             <span>Email {siteContent.contact.email}</span>
@@ -111,7 +111,7 @@ export function ContactFormClient() {
             href={siteContent.brand.instagramUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2.5 rounded-full border border-white/20 px-6 py-3 text-xs font-medium tracking-wider text-white uppercase transition-colors hover:border-[#E59A3C] hover:text-[#E59A3C]"
+            className="inline-flex items-center gap-2.5 rounded-full border border-[#292929] bg-[#292929]/50 px-6 py-3 text-xs font-medium tracking-wider text-[#F2EFE6] uppercase transition-colors hover:border-[#4F5D34] hover:bg-[#4F5D34]"
           >
             <InstagramIcon className="h-4 w-4" />
             <span>DM {siteContent.brand.instagramHandle}</span>
@@ -121,14 +121,14 @@ export function ContactFormClient() {
         {/* Minimalist Underline Inquiry Form matching reference aesthetic */}
         <form
           onSubmit={handleSubmit}
-          className="mt-14 space-y-10 border-t border-white/10 pt-12"
+          className="mt-14 space-y-10 border-t border-[#292929] pt-12"
           noValidate={false}
         >
           <div className="grid grid-cols-1 gap-10 md:grid-cols-2">
             <div>
               <label
                 htmlFor="contact-name"
-                className="block text-xs font-medium tracking-[0.18em] text-[#999999] uppercase"
+                className="block text-xs font-medium tracking-[0.18em] text-[#F2EFE6]/65 uppercase"
               >
                 Name
               </label>
@@ -141,14 +141,14 @@ export function ContactFormClient() {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Your full name"
-                className="mt-2 w-full border-b border-white/25 bg-transparent py-3 text-base text-white placeholder:text-white/25 focus:border-[#E59A3C] focus:outline-none"
+                className="mt-2 w-full border-b border-[#292929] bg-transparent py-3 text-base text-[#F2EFE6] placeholder:text-[#F2EFE6]/25 focus:border-[#4F5D34] focus:outline-none"
               />
             </div>
 
             <div>
               <label
                 htmlFor="contact-email"
-                className="block text-xs font-medium tracking-[0.18em] text-[#999999] uppercase"
+                className="block text-xs font-medium tracking-[0.18em] text-[#F2EFE6]/65 uppercase"
               >
                 E-mail
               </label>
@@ -161,7 +161,7 @@ export function ContactFormClient() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@brand.com"
-                className="mt-2 w-full border-b border-white/25 bg-transparent py-3 text-base text-white placeholder:text-white/25 focus:border-[#E59A3C] focus:outline-none"
+                className="mt-2 w-full border-b border-[#292929] bg-transparent py-3 text-base text-[#F2EFE6] placeholder:text-[#F2EFE6]/25 focus:border-[#4F5D34] focus:outline-none"
               />
             </div>
           </div>
@@ -169,7 +169,7 @@ export function ContactFormClient() {
           <div>
             <label
               htmlFor="contact-project-type"
-              className="block text-xs font-medium tracking-[0.18em] text-[#999999] uppercase"
+              className="block text-xs font-medium tracking-[0.18em] text-[#F2EFE6]/65 uppercase"
             >
               Project Type
             </label>
@@ -178,10 +178,10 @@ export function ContactFormClient() {
               name="projectType"
               value={projectType}
               onChange={(e) => setProjectType(e.target.value)}
-              className="mt-2 w-full border-b border-white/25 bg-[#0C0C0C] py-3 text-base text-white focus:border-[#E59A3C] focus:outline-none"
+              className="mt-2 w-full border-b border-[#292929] bg-[#101010] py-3 text-base text-[#F2EFE6] focus:border-[#4F5D34] focus:outline-none"
             >
               {siteContent.contact.projectTypes.map((type) => (
-                <option key={type} value={type} className="bg-[#121212] text-white">
+                <option key={type} value={type} className="bg-[#292929] text-[#F2EFE6]">
                   {type}
                 </option>
               ))}
@@ -191,7 +191,7 @@ export function ContactFormClient() {
           <div>
             <label
               htmlFor="contact-message"
-              className="block text-xs font-medium tracking-[0.18em] text-[#999999] uppercase"
+              className="block text-xs font-medium tracking-[0.18em] text-[#F2EFE6]/65 uppercase"
             >
               Tell Me About Your Project
             </label>
@@ -203,7 +203,7 @@ export function ContactFormClient() {
               value={message}
               onChange={(e) => setMessage(e.target.value)}
               placeholder="Shoot dates, location, deliverables, or creative brief..."
-              className="mt-2 w-full resize-y border-b border-white/25 bg-transparent py-3 text-base text-white placeholder:text-white/25 focus:border-[#E59A3C] focus:outline-none"
+              className="mt-2 w-full resize-y border-b border-[#292929] bg-transparent py-3 text-base text-[#F2EFE6] placeholder:text-[#F2EFE6]/25 focus:border-[#4F5D34] focus:outline-none"
             />
           </div>
 
@@ -213,8 +213,8 @@ export function ContactFormClient() {
               aria-live="polite"
               className={`flex items-center gap-2.5 rounded-lg border px-4 py-3 text-sm ${
                 status === "success"
-                  ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-300"
-                  : "border-[#E59A3C]/40 bg-[#E59A3C]/10 text-[#E59A3C]"
+                  ? "border-[#4F5D34] bg-[#4F5D34]/20 text-[#F2EFE6]"
+                  : "border-[#4F5D34] bg-[#292929] text-[#F2EFE6]"
               }`}
             >
               {status === "success" && (

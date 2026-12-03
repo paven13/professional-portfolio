@@ -2,6 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
+import { motion } from "framer-motion";
 
 interface RollingTextProps {
   label: string;
@@ -9,21 +10,8 @@ interface RollingTextProps {
   leadingClass?: string;
 }
 
-export function RollingText({
-  label,
-  heightClass = "h-[1.25em]",
-  leadingClass = "leading-[1.25em]",
-}: RollingTextProps) {
-  return (
-    <span className={`rolling-wrap ${heightClass}`}>
-      <span className="rolling-inner">
-        <span className={leadingClass}>{label}</span>
-        <span className={leadingClass} aria-hidden="true">
-          {label}
-        </span>
-      </span>
-    </span>
-  );
+export function RollingText({ label }: RollingTextProps) {
+  return <span className="link-underline">{label}</span>;
 }
 
 interface RollingLinkProps {
@@ -45,14 +33,16 @@ export function RollingLink({
     <Link
       href={href}
       onClick={onClick}
-      className={`rolling-trigger group relative inline-flex items-center text-sm font-medium tracking-wide transition-colors ${className}`}
+      className={`rolling-trigger group relative inline-flex items-center text-sm font-medium tracking-wide transition-colors duration-200 ${className}`}
       aria-current={active ? "page" : undefined}
     >
       <RollingText label={label} />
       {active && (
-        <span
+        <motion.span
+          layoutId="nav-active-dot"
+          transition={{ type: "spring", stiffness: 380, damping: 30 }}
           aria-hidden="true"
-          className="ml-1.5 inline-block h-1.5 w-1.5 rounded-full bg-[#E59A3C]"
+          className="ml-1.5 inline-block h-1.5 w-1.5 rounded-full bg-[#4F5D34] ring-1 ring-[#F2EFE6]/30"
         />
       )}
     </Link>
@@ -80,23 +70,15 @@ export function RollingButton({
 }: RollingButtonProps) {
   const baseClasses =
     variant === "amber"
-      ? "border-2 border-[#E59A3C] bg-[#E59A3C] text-[#0C0C0C] hover:bg-transparent hover:text-[#E59A3C]"
-      : "border-2 border-white/90 bg-transparent text-white hover:border-white";
+      ? "border-2 border-[#4F5D34] bg-[#4F5D34] text-[#F2EFE6] hover:-translate-y-0.5 hover:bg-transparent hover:text-[#F2EFE6]"
+      : "border-2 border-[#F2EFE6]/85 bg-transparent text-[#F2EFE6] hover:-translate-y-0.5 hover:border-[#4F5D34] hover:bg-[#4F5D34] hover:text-[#F2EFE6]";
 
-  const content = (
-    <RollingText
-      label={label}
-      heightClass="h-[1.3em]"
-      leadingClass="leading-[1.3em]"
-    />
-  );
-
-  const sharedClasses = `rolling-trigger inline-flex h-[52px] items-center justify-center rounded-full px-9 text-[15px] font-medium tracking-wide transition-colors duration-300 disabled:cursor-not-allowed disabled:opacity-50 ${baseClasses} ${className}`;
+  const sharedClasses = `inline-flex h-[52px] items-center justify-center rounded-full px-9 text-[15px] font-medium tracking-wide transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] disabled:cursor-not-allowed disabled:opacity-50 ${baseClasses} ${className}`;
 
   if (href) {
     return (
       <Link href={href} className={sharedClasses}>
-        {content}
+        <span>{label}</span>
       </Link>
     );
   }
@@ -108,7 +90,7 @@ export function RollingButton({
       disabled={disabled}
       className={sharedClasses}
     >
-      {content}
+      <span>{label}</span>
     </button>
   );
 }
