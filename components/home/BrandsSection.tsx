@@ -8,197 +8,57 @@ interface BrandItem {
   name: string;
   category: string;
   href: string;
-  logo: React.ReactNode;
+  /** One-colour alpha mask in /public/assets/logos — tinted with currentColor */
+  logo: string;
+  width: number;
+  height: number;
+  /** Display height in px on desktop (mobile is ~85%) */
+  size: number;
 }
 
 const BRANDS: BrandItem[] = [
-  {
-    name: "TVS",
-    category: "Ad Film & Commercial",
-    href: "/work?category=commercials",
-    logo: (
-      <svg
-        viewBox="0 0 160 48"
-        className="h-9 w-auto fill-current"
-        aria-label="TVS"
-      >
-        <path d="M18 33c4-7 10-12 18-13-3 3-5 6-5 9 4-4 9-6 14-5-5 3-8 6-9 9H18z" />
-        <text
-          x="56"
-          y="33"
-          fontFamily="var(--font-syne), sans-serif"
-          fontWeight="800"
-          fontSize="26"
-          letterSpacing="0.06em"
-        >
-          TVS
-        </text>
-      </svg>
-    ),
-  },
-  {
-    name: "HIRA",
-    category: "Creative Strategy",
-    href: "/work?category=short-films",
-    logo: (
-      <svg
-        viewBox="0 0 160 48"
-        className="h-9 w-auto fill-current"
-        aria-label="HIRA"
-      >
-        <polygon
-          points="24,10 36,24 24,38 12,24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2.4"
-        />
-        <circle cx="24" cy="24" r="3" />
-        <text
-          x="48"
-          y="32"
-          fontFamily="var(--font-syne), sans-serif"
-          fontWeight="700"
-          fontSize="24"
-          letterSpacing="0.14em"
-        >
-          HIRA
-        </text>
-      </svg>
-    ),
-  },
-  {
-    name: "REC",
-    category: "Commercial Film",
-    href: "/work?category=commercials",
-    logo: (
-      <svg
-        viewBox="0 0 150 48"
-        className="h-9 w-auto fill-current"
-        aria-label="REC"
-      >
-        <rect
-          x="14"
-          y="13"
-          width="22"
-          height="22"
-          rx="4"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2.4"
-        />
-        <circle cx="25" cy="24" r="4.5" />
-        <text
-          x="46"
-          y="32"
-          fontFamily="var(--font-syne), sans-serif"
-          fontWeight="800"
-          fontSize="24"
-          letterSpacing="0.1em"
-        >
-          REC
-        </text>
-      </svg>
-    ),
-  },
-  {
-    name: "SARVA SWEETS",
-    category: "Ad Film & Social",
-    href: "/work?category=commercials",
-    logo: (
-      <svg
-        viewBox="0 0 240 48"
-        className="h-9 w-auto fill-current"
-        aria-label="Sarva Sweets"
-      >
-        <path
-          d="M22 33c0-8 5-15 10-18 5 3 10 10 10 18H22z"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2.2"
-        />
-        <text
-          x="52"
-          y="31"
-          fontFamily="var(--font-syne), sans-serif"
-          fontWeight="700"
-          fontSize="18"
-          letterSpacing="0.08em"
-        >
-          SARVA SWEETS
-        </text>
-      </svg>
-    ),
-  },
-  {
-    name: "ERO MEN",
-    category: "Brand Content",
-    href: "/work?category=reels",
-    logo: (
-      <svg
-        viewBox="0 0 200 48"
-        className="h-9 w-auto fill-current"
-        aria-label="Ero Men"
-      >
-        <path
-          d="M16 14l10 20 10-20"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2.6"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-        <text
-          x="48"
-          y="31"
-          fontFamily="var(--font-syne), sans-serif"
-          fontWeight="700"
-          fontSize="20"
-          letterSpacing="0.12em"
-        >
-          ERO MEN
-        </text>
-      </svg>
-    ),
-  },
-  {
-    name: "CarzSpa",
-    category: "Ad Film & Commercial",
-    href: "/work?category=commercials",
-    logo: (
-      <svg
-        viewBox="0 0 190 48"
-        className="h-9 w-auto fill-current"
-        aria-label="CarzSpa"
-      >
-        <path
-          d="M12 29c10-11 26-14 40-10"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2.4"
-          strokeLinecap="round"
-        />
-        <text
-          x="58"
-          y="31"
-          fontFamily="var(--font-jakarta), sans-serif"
-          fontWeight="700"
-          fontSize="22"
-          letterSpacing="0.02em"
-        >
-          CarzSpa
-        </text>
-      </svg>
-    ),
-  },
+  { name: "TVS", category: "Ad Film & Commercial", href: "/work?category=commercials", logo: "tvs", width: 440, height: 211, size: 58 },
+  { name: "Hira", category: "Creative Strategy", href: "/work?category=short-films", logo: "hira", width: 280, height: 320, size: 92 },
+  { name: "Rajalakshmi Engineering College", category: "Commercial Film", href: "/work?category=commercials", logo: "rec", width: 297, height: 121, size: 62 },
+  { name: "Sarvaa Sweets", category: "Ad Film & Social", href: "/work?category=commercials", logo: "sarvaa-sweets", width: 323, height: 286, size: 88 },
+  { name: "Ero Men", category: "Brand Content", href: "/work?category=reels", logo: "ero-men", width: 318, height: 320, size: 92 },
+  { name: "CarzSpa", category: "Ad Film & Commercial", href: "/work?category=commercials", logo: "carzspa", width: 341, height: 320, size: 80 },
+  { name: "Macaw Fit", category: "Brand Content", href: "/work", logo: "macaw-fit", width: 706, height: 320, size: 72 },
+  { name: "House of Kalinga", category: "Editorial & Post", href: "/work", logo: "kalinga", width: 658, height: 201, size: 60 },
 ];
+
+function BrandLogo({ brand }: { brand: BrandItem }) {
+  const url = `url(/assets/logos/${brand.logo}.webp)`;
+  return (
+    <span
+      role="img"
+      aria-label={`${brand.name} logo`}
+      className="block h-[calc(var(--logo-h)*0.85)] max-w-[220px] bg-current md:h-[var(--logo-h)] md:max-w-[250px]"
+      style={
+        {
+          "--logo-h": `${brand.size}px`,
+          aspectRatio: `${brand.width} / ${brand.height}`,
+          maskImage: url,
+          WebkitMaskImage: url,
+          maskSize: "contain",
+          WebkitMaskSize: "contain",
+          maskRepeat: "no-repeat",
+          WebkitMaskRepeat: "no-repeat",
+          maskPosition: "center",
+          WebkitMaskPosition: "center",
+        } as React.CSSProperties
+      }
+    />
+  );
+}
 
 export function BrandsSection() {
   const rowOne = BRANDS;
-  const rowTwo = [...BRANDS.slice(3), ...BRANDS.slice(0, 3)];
+  const rowTwo = [...BRANDS.slice(4), ...BRANDS.slice(0, 4)];
 
   const rows = [
-    { id: "brands-row-1", items: rowOne, direction: "left" as const, duration: "34s" },
-    { id: "brands-row-2", items: rowTwo, direction: "right" as const, duration: "38s" },
+    { id: "brands-row-1", items: rowOne, direction: "left" as const, duration: "44s" },
+    { id: "brands-row-2", items: rowTwo, direction: "right" as const, duration: "50s" },
   ];
 
   return (
@@ -235,7 +95,7 @@ export function BrandsSection() {
                     className="group relative mx-2.5 flex h-[136px] w-[260px] shrink-0 flex-col items-center justify-center rounded-[12px] border border-[#101010]/10 bg-[#101010]/[0.025] px-6 text-[#101010]/85 transition-all duration-300 hover:border-[#4F5D34] hover:bg-[#101010]/[0.05] hover:text-[#101010] sm:w-[300px] md:mx-3 md:h-[152px] md:w-[330px]"
                   >
                     <div className="transition-transform duration-300 group-hover:-translate-y-1.5">
-                      {brand.logo}
+                      <BrandLogo brand={brand} />
                     </div>
                     <span className="mt-2 inline-flex items-center gap-1 text-[10px] font-medium tracking-[0.2em] text-[#4F5D34] uppercase opacity-0 transition-all duration-300 group-hover:opacity-100">
                       <span>{brand.category}</span>
@@ -249,9 +109,6 @@ export function BrandsSection() {
         })}
       </div>
 
-      <p className="mt-10 px-6 text-center text-xs text-[#292929]/65">
-        Illustrative placement — replace with approved original client logos.
-      </p>
     </section>
   );
 }

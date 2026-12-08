@@ -1,9 +1,10 @@
 "use client";
 
-import React, { useCallback, useEffect, useMemo, useState } from "react";
+import React, { useCallback, useEffect, useMemo } from "react";
 import Image from "next/image";
 import { useRouter, useSearchParams } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
+import Link from "next/link";
 import {
   ArrowUpRight,
   ChevronLeft,
@@ -11,6 +12,7 @@ import {
   X,
 } from "lucide-react";
 import { StretchDisplayText } from "@/components/StretchDisplayText";
+import { InstagramIcon } from "@/components/BrandIcons";
 import { siteContent, type CategorySlug, type WorkItem } from "@/data/content";
 
 export function WorkGalleryClient() {
@@ -24,7 +26,20 @@ export function WorkGalleryClient() {
   );
 
   const activeCategory = validSlugs.has(paramCategory) ? paramCategory : "all";
-  const [selectedItem, setSelectedItem] = useState<WorkItem | null>(null);
+
+  // The open project lives in the URL (?project=id) so a specific video can be shared.
+  const selectedId = searchParams.get("project");
+  const selectedItem = useMemo<WorkItem | null>(
+    () => siteContent.workItems.find((i) => i.id === selectedId) ?? null,
+    [selectedId]
+  );
+  const setSelectedItem = useCallback((item: WorkItem | null) => {
+    const params = new URLSearchParams(window.location.search);
+    if (item) params.set("project", item.id);
+    else params.delete("project");
+    const qs = params.toString();
+    window.history.replaceState(null, "", qs ? `/work?${qs}` : "/work");
+  }, []);
 
   const filteredItems = useMemo(() => {
     if (activeCategory === "all") return siteContent.workItems;
@@ -41,17 +56,58 @@ export function WorkGalleryClient() {
     }
   };
 
+  // Prev/next walks the current filter; if a related pick sits outside it, walk the full archive.
+  const navList = useMemo<readonly WorkItem[]>(() => {
+    if (selectedItem && filteredItems.some((i) => i.id === selectedItem.id)) {
+      return filteredItems;
+    }
+    return siteContent.workItems;
+  }, [selectedItem, filteredItems]);
+  const selectedIndex = selectedItem
+    ? navList.findIndex((i) => i.id === selectedItem.id)
+    : -1;
+
   const navigateModal = useCallback(
     (direction: -1 | 1) => {
-      if (!selectedItem || filteredItems.length === 0) return;
-      const idx = filteredItems.findIndex((i) => i.id === selectedItem.id);
-      if (idx === -1) return;
-      const nextIdx =
-        (idx + direction + filteredItems.length) % filteredItems.length;
-      setSelectedItem(filteredItems[nextIdx]);
+      if (selectedIndex === -1 || navList.length === 0) return;
+      const nextIdx = (selectedIndex + direction + navList.length) % navList.length;
+      setSelectedItem(navList[nextIdx]);
     },
-    [selectedItem, filteredItems]
+    [selectedIndex, navList, setSelectedItem]
   );
+
+  // Client-level case study (if one exists) replaces the per-video details in the popup.
+  const caseStudy = selectedItem
+    ? siteContent.caseStudies[selectedItem.client]
+    : undefined;
+
+  // Related work: same client first, then same category, up to 4.
+  const relatedItems = useMemo(() => {
+    if (!selectedItem) return { label: "", items: [] as WorkItem[] };
+    const others = siteContent.workItems.filter((i) => i.id !== selectedItem.id);
+    const sameClient = others.filter((i) => i.client === selectedItem.client);
+    const sameCategory = others.filter(
+      (i) => i.client !== selectedItem.client && i.category === selectedItem.category
+    );
+    const items = [...sameClient, ...sameCategory].slice(0, 4);
+    const label =
+      sameClient.length >= items.length
+        ? `More from ${selectedItem.client}`
+        : sameClient.length === 0
+          ? `More ${selectedItem.categoryLabel}`
+          : "Related work";
+    return { label, items };
+  }, [selectedItem]);
+
+  // Lock page scroll while the popup is open.
+  useEffect(() => {
+    if (!selectedItem) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prev;
+    };
+  }, [selectedItem]);
 
   useEffect(() => {
     if (!selectedItem) return;
@@ -62,7 +118,7 @@ export function WorkGalleryClient() {
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [selectedItem, navigateModal]);
+  }, [selectedItem, navigateModal, setSelectedItem]);
 
   return (
     <div data-header-theme="dark" className="min-h-screen bg-[#101010] text-[#F2EFE6]">
@@ -179,79 +235,210 @@ export function WorkGalleryClient() {
         </motion.div>
       </section>
 
-      {/* Lightbox / Project Detail Modal */}
+      {/* Project Detail Popup — split view: video left, details + related right */}
       <AnimatePresence>
         {selectedItem && (
           <motion.div
             role="dialog"
             aria-modal="true"
+            // Let the popup scroll natively — Lenis otherwise captures wheel events for the page.
+            data-lenis-prevent
             aria-label={selectedItem.title}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setSelectedItem(null)}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-[#101010]/90 p-4 backdrop-blur-md md:p-8"
+            className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-[#101010]/90 p-0 backdrop-blur-md md:items-center md:px-20 md:py-8"
           >
+            {/* Prev / next — pinned to the screen edges, outside the popup */}
+            {navList.length > 1 &&
+              ([
+                [-1, "Previous project", "left-2 md:left-5", ChevronLeft],
+                [1, "Next project", "right-2 md:right-5", ChevronRight],
+              ] as const).map(([dir, label, pos, Icon]) => (
+                <button
+                  key={label}
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    navigateModal(dir);
+                  }}
+                  aria-label={label}
+                  className={`absolute top-[39svh] z-40 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-[#F2EFE6]/25 bg-[#101010]/75 text-[#F2EFE6] backdrop-blur-sm transition-colors hover:border-[#4F5D34] hover:bg-[#4F5D34] md:fixed md:top-1/2 md:h-12 md:w-12 ${pos}`}
+                >
+                  <Icon className="h-5 w-5" />
+                </button>
+              ))}
             <motion.div
               initial={{ opacity: 0, y: 20, scale: 0.98 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 12, scale: 0.98 }}
               transition={{ duration: 0.25 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-[460px] overflow-hidden rounded-[12px] border border-[#292929] bg-[#101010] shadow-2xl"
+              className="relative flex w-full max-w-[1080px] flex-col overflow-hidden border-[#292929] bg-[#101010] shadow-2xl md:h-[min(86vh,820px)] md:flex-row md:rounded-[14px] md:border"
             >
               {/* Close button */}
               <button
                 type="button"
                 onClick={() => setSelectedItem(null)}
-                aria-label="Close video"
-                className="absolute top-3 right-3 z-20 flex h-10 w-10 items-center justify-center rounded-full border border-[#292929] bg-[#101010]/80 text-[#F2EFE6] hover:border-[#4F5D34] hover:bg-[#4F5D34]"
+                aria-label="Close project"
+                className="fixed top-3 right-3 z-30 flex h-10 w-10 items-center justify-center rounded-full border border-[#292929] bg-[#101010]/80 text-[#F2EFE6] backdrop-blur-sm hover:border-[#4F5D34] hover:bg-[#4F5D34] md:absolute md:top-4 md:right-4"
               >
                 <X className="h-4 w-4" />
               </button>
 
-              {/* Video Player */}
-              <div className="relative flex aspect-[9/16] max-h-[85vh] w-full items-center justify-center bg-[#101010]">
-                {selectedItem.videoUrl ? (
-                  <video
-                    key={selectedItem.videoUrl}
-                    src={selectedItem.videoUrl}
-                    poster={selectedItem.image}
-                    controls
-                    autoPlay
-                    playsInline
-                    className="h-full w-full bg-[#101010] object-contain"
-                  />
-                ) : (
-                  <Image
-                    src={selectedItem.image}
-                    alt={selectedItem.alt}
-                    fill
-                    sizes="(max-width: 768px) 95vw, 460px"
-                    className="object-cover"
-                  />
-                )}
-                {filteredItems.length > 1 && (
-                  <div className="pointer-events-none absolute inset-x-3 top-1/2 flex -translate-y-1/2 justify-between">
-                    <button
-                      type="button"
-                      onClick={() => navigateModal(-1)}
-                      aria-label="Previous video"
-                      className="pointer-events-auto flex h-10 w-10 items-center justify-center rounded-full border border-[#F2EFE6]/25 bg-[#101010]/75 text-[#F2EFE6] hover:border-[#4F5D34] hover:bg-[#4F5D34]"
-                    >
-                      <ChevronLeft className="h-4 w-4" />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => navigateModal(1)}
-                      aria-label="Next video"
-                      className="pointer-events-auto flex h-10 w-10 items-center justify-center rounded-full border border-[#F2EFE6]/25 bg-[#101010]/75 text-[#F2EFE6] hover:border-[#4F5D34] hover:bg-[#4F5D34]"
-                    >
-                      <ChevronRight className="h-4 w-4" />
-                    </button>
+              {/* Video column */}
+              <div className="relative flex shrink-0 items-center justify-center bg-black md:h-full md:aspect-[9/16]">
+                <div className="relative aspect-[9/16] max-h-[78svh] w-full md:h-full md:max-h-none">
+                  {selectedItem.videoUrl ? (
+                    <video
+                      key={selectedItem.videoUrl}
+                      src={selectedItem.videoUrl}
+                      poster={selectedItem.image}
+                      controls
+                      autoPlay
+                      playsInline
+                      preload="metadata"
+                      className="absolute inset-0 h-full w-full bg-black object-contain"
+                    />
+                  ) : (
+                    <Image
+                      src={selectedItem.image}
+                      alt={selectedItem.alt}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 480px"
+                      className="object-cover"
+                    />
+                  )}
+                </div>
+              </div>
+
+              {/* Details column */}
+              <motion.div
+                key={selectedItem.id}
+                initial={{ opacity: 0, x: 12 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                className="flex min-w-0 flex-1 flex-col gap-6 p-6 md:overflow-y-auto md:p-9"
+              >
+                <div className="flex items-center justify-between gap-4 pr-12 md:pr-14">
+                  <span className="inline-flex rounded-full bg-[#4F5D34] px-3 py-1 text-[10px] font-medium tracking-[0.22em] text-[#F2EFE6] uppercase">
+                    {selectedItem.categoryLabel}
+                  </span>
+                  {selectedIndex !== -1 && (
+                    <span className="shrink-0 text-[11px] tracking-[0.2em] whitespace-nowrap text-[#F2EFE6]/45 tabular-nums">
+                      {String(selectedIndex + 1).padStart(2, "0")} / {String(navList.length).padStart(2, "0")}
+                    </span>
+                  )}
+                </div>
+
+                <div>
+                  <h2 className="font-display text-[clamp(2rem,4vw,3.25rem)] leading-[0.95] font-normal tracking-[0.03em] text-[#F2EFE6] uppercase">
+                    {caseStudy ? `${caseStudy.name} — Case Study` : selectedItem.title}
+                  </h2>
+                  <p className="mt-4 max-w-[520px] text-sm leading-relaxed text-[#F2EFE6]/70 md:text-[15px]">
+                    {caseStudy ? caseStudy.subtitle : selectedItem.summary}
+                  </p>
+                </div>
+
+                <dl className="grid grid-cols-2 gap-x-6 gap-y-5 border-y border-[#292929] py-6">
+                  {(caseStudy
+                    ? [
+                        ["Client", caseStudy.name],
+                        ["Industry", caseStudy.industry],
+                        ["Production", caseStudy.production],
+                        ["Year", caseStudy.year],
+                      ]
+                    : [
+                        ["Client", selectedItem.client],
+                        ["Role", selectedItem.role],
+                        ["Location", selectedItem.location],
+                        ["Format", selectedItem.cameraSpecs],
+                      ]
+                  ).map(([label, value]) => (
+                    <div key={label} className="min-w-0">
+                      <dt className="text-[10px] font-medium tracking-[0.22em] text-[#F2EFE6]/45 uppercase">
+                        {label}
+                      </dt>
+                      <dd className="mt-1.5 text-sm text-[#F2EFE6]">{value}</dd>
+                    </div>
+                  ))}
+                </dl>
+
+                {caseStudy && (
+                  <div className="flex flex-col gap-6">
+                    {[
+                      ["The Brief", caseStudy.brief],
+                      ["Our Approach", caseStudy.approach],
+                    ].map(([heading, body]) => (
+                      <section key={heading}>
+                        <h3 className="text-[10px] font-medium tracking-[0.22em] text-[#F2EFE6]/45 uppercase">
+                          {heading}
+                        </h3>
+                        <p className="mt-2 max-w-[560px] text-sm leading-relaxed text-[#F2EFE6]/85 md:text-[15px]">
+                          {body}
+                        </p>
+                      </section>
+                    ))}
                   </div>
                 )}
-              </div>
+
+                <div className="flex flex-wrap gap-3">
+                  <Link
+                    href="/contact"
+                    className="inline-flex items-center gap-2 rounded-full bg-[#F2EFE6] px-5 py-2.5 text-xs font-medium tracking-wider text-[#101010] uppercase transition-colors hover:bg-[#4F5D34] hover:text-[#F2EFE6]"
+                  >
+                    Start a similar project
+                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </Link>
+                  {selectedItem.instagramUrl && (
+                    <a
+                      href={selectedItem.instagramUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 rounded-full border border-[#292929] px-5 py-2.5 text-xs font-medium tracking-wider text-[#F2EFE6] uppercase transition-colors hover:border-[#4F5D34] hover:bg-[#4F5D34]"
+                    >
+                      <InstagramIcon className="h-3.5 w-3.5" />
+                      View on Instagram
+                    </a>
+                  )}
+                </div>
+
+                {relatedItems.items.length > 0 && (
+                  <div className="mt-auto pt-2">
+                    <p className="text-[10px] font-medium tracking-[0.22em] text-[#F2EFE6]/45 uppercase">
+                      {relatedItems.label}
+                    </p>
+                    <ul className="mt-3 grid grid-cols-4 gap-2.5">
+                      {relatedItems.items.map((rel) => (
+                        <li key={rel.id}>
+                          <button
+                            type="button"
+                            onClick={() => setSelectedItem(rel)}
+                            aria-label={`Play ${rel.title}`}
+                            className="group/rel relative block aspect-[4/5] w-full overflow-hidden rounded-[8px] border border-[#292929] text-left transition-colors hover:border-[#4F5D34]"
+                          >
+                            <Image
+                              src={rel.image}
+                              alt={rel.alt}
+                              fill
+                              sizes="(max-width: 768px) 22vw, 120px"
+                              className="object-cover transition-transform duration-500 group-hover/rel:scale-105"
+                            />
+                            <span
+                              aria-hidden="true"
+                              className="absolute inset-0 bg-gradient-to-t from-[#101010]/85 via-transparent to-transparent"
+                            />
+                            <span className="absolute inset-x-2 bottom-2 line-clamp-2 text-[10px] leading-tight text-[#F2EFE6]">
+                              {rel.title}
+                            </span>
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </motion.div>
             </motion.div>
           </motion.div>
         )}

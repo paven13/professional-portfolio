@@ -103,14 +103,33 @@ export function FeaturedOverlapGallery() {
                 className="overlap-card-inner group relative block h-full w-full overflow-hidden rounded-[10px] border border-[#292929] bg-[#292929] shadow-2xl"
                 aria-label={`Explore ${cat.title} projects`}
               >
-                <Image
-                  src={cat.image}
-                  alt={cat.alt}
-                  fill
-                  priority={idx === 0}
-                  sizes="(max-width: 768px) 94vw, 1360px"
-                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-                />
+                {/* Mobile: one full portrait still */}
+                <div className="absolute inset-0 md:hidden">
+                  <Image
+                    src={cat.image}
+                    alt={cat.alt}
+                    fill
+                    priority={idx === 0}
+                    sizes="94vw"
+                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                  />
+                </div>
+
+                {/* Desktop: three portrait stills side by side, each at native sharpness */}
+                <div className="absolute inset-0 hidden grid-cols-3 gap-[3px] bg-[#101010] md:grid">
+                  {cat.frames.map((src, fIdx) => (
+                    <div key={src} className="relative overflow-hidden">
+                      <Image
+                        src={src}
+                        alt={fIdx === 1 ? cat.alt : ""}
+                        fill
+                        priority={idx === 0}
+                        sizes="(max-width: 1440px) 34vw, 460px"
+                        className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                      />
+                    </div>
+                  ))}
+                </div>
 
                 {/* Subtle cinematic bottom/top vignette for crisp typography */}
                 <div

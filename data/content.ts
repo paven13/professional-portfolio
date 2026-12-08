@@ -13,6 +13,8 @@ export interface FeaturedCategory {
   label: string;
   subtitle: string;
   image: string;
+  /** Three portrait (9:16) stills shown side by side on wide screens */
+  frames: [string, string, string];
   alt: string;
   accentTint: string;
   clientRefs: string[];
@@ -34,6 +36,21 @@ export interface WorkItem {
   instagramUrl?: string;
   videoUrl?: string;
   placeholderNote: string;
+}
+
+/**
+ * Client-level case study shown in the Work popup for every video of that client.
+ * Keyed by WorkItem.client. Clients without an entry fall back to the per-video details.
+ */
+export interface CaseStudy {
+  /** Display name used in the heading, e.g. "SARVAA SWEETS" */
+  name: string;
+  subtitle: string;
+  industry: string;
+  production: string;
+  year: string;
+  brief: string;
+  approach: string;
 }
 
 export interface MarqueeStill {
@@ -120,7 +137,7 @@ export const siteContent = {
   },
 
   skillsSection: {
-    eyebrow: "WHAT WE DO",
+    eyebrow: "SERVICES",
     items: [
       {
         title: "CINEMATOGRAPHY",
@@ -129,10 +146,6 @@ export const siteContent = {
       {
         title: "BRAND COMMERCIALS",
         detail: "Product, hospitality, fitness & launch films that convert",
-      },
-      {
-        title: "COLOUR GRADING",
-        detail: "Teal-amber studio looks, monochrome & filmic skin tones",
       },
       {
         title: "CONTENT PRODUCTION",
@@ -150,10 +163,6 @@ export const siteContent = {
         title: "MUSIC VIDEOS & LIVE",
         detail: "Concert stage capture & narrative music visuals",
       },
-      {
-        title: "PORTRAIT & EDITORIAL",
-        detail: "Studio B&W, ethnic fashion & low-key athlete portraiture",
-      },
     ] as SkillItem[],
   },
 
@@ -163,17 +172,27 @@ export const siteContent = {
       title: "AD FILMS & COMMERCIALS",
       label: "01 / AD FILMS & COMMERCIALS",
       subtitle: "Creative advertisements, product films and brand campaigns.",
-      image: "/assets/work/tvs.jpg",
-      alt: "TVS commercial production frame by VARVIZ",
+      image: "/assets/featured/commercials-2.webp",
+      frames: [
+        "/assets/featured/commercials-1.webp",
+        "/assets/featured/commercials-2.webp",
+        "/assets/featured/commercials-3.webp",
+      ],
+      alt: "Sarvaa Sweets commercial production frame by VARVIZ",
       accentTint: "#1C1612",
-      clientRefs: ["TVS", "CarzSpa", "Sarva Sweets", "REC"],
+      clientRefs: ["CarzSpa", "Sarvaa Sweets", "REC"],
     },
     {
       slug: "short-films",
       title: "CREATIVE STRATEGY",
       label: "02 / CREATIVE STRATEGY",
       subtitle: "Research, concepts, scriptwriting and creative direction.",
-      image: "/assets/work/hira-feature.jpg",
+      image: "/assets/featured/short-films-2.webp",
+      frames: [
+        "/assets/featured/short-films-1.webp",
+        "/assets/featured/short-films-2.webp",
+        "/assets/featured/short-films-3.webp",
+      ],
       alt: "Hira campaign creative direction frame by VARVIZ",
       accentTint: "#121214",
       clientRefs: ["Hira", "Creative Direction"],
@@ -184,7 +203,12 @@ export const siteContent = {
       label: "03 / BRAND CONTENT PRODUCTION",
       subtitle:
         "Social-first films, campaign content and ongoing brand production.",
-      image: "/assets/work/eromen-1.jpg",
+      image: "/assets/featured/reels-2.webp",
+      frames: [
+        "/assets/featured/reels-1.webp",
+        "/assets/featured/reels-2.webp",
+        "/assets/featured/reels-3.webp",
+      ],
       alt: "Ero Men brand content production frame by VARVIZ",
       accentTint: "#101A17",
       clientRefs: ["Ero Men", "Brand Content Series"],
@@ -194,7 +218,12 @@ export const siteContent = {
       title: "POST PRODUCTION",
       label: "04 / POST PRODUCTION",
       subtitle: "Editing, colour grading, sound design and final delivery.",
-      image: "/assets/work/kalinga.jpg",
+      image: "/assets/featured/fashion-2.webp",
+      frames: [
+        "/assets/featured/fashion-1.webp",
+        "/assets/featured/fashion-2.webp",
+        "/assets/featured/fashion-3.webp",
+      ],
       alt: "Kalinga editorial post-production and colour grade frame by VARVIZ",
       accentTint: "#161616",
       clientRefs: ["Kalinga", "Colour Grading", "Sound & Final Delivery"],
@@ -211,18 +240,18 @@ export const siteContent = {
 
   workItems: [
     {
-      id: "tvs-commercial",
-      title: "TVS — Brand Commercial Film",
-      category: "commercials",
-      categoryLabel: "Ad Films & Commercials",
+      id: "artist-promo-reel",
+      title: "Music Artist — Promo Reel",
+      category: "reels",
+      categoryLabel: "Brand Content Production",
       aspect: "portrait",
       image: "/assets/work/tvs.jpg",
       videoUrl: "/assets/videos/work/tvs.mp4",
-      alt: "TVS commercial film frame by VARVIZ",
-      client: "TVS",
+      alt: "Music artist promotional reel frame by VARVIZ",
+      client: "Music Artist",
       location: "Tamil Nadu",
       role: "Production, Direction & Edit",
-      summary: "Dynamic commercial campaign film crafted for TVS.",
+      summary: "Promotional reel crafted for an independent music artist.",
       cameraSpecs: "VARVIZ Production Rig • 1080×1920 Master",
       placeholderNote: "[OPTIONAL: Add specific campaign title & camera/lens notes]",
     },
@@ -292,14 +321,14 @@ export const siteContent = {
     },
     {
       id: "sarva-sweet-1",
-      title: "Sarva Sweets — Brand Film I",
+      title: "Sarvaa Sweets — Brand Film I",
       category: "commercials",
       categoryLabel: "Ad Films & Commercials",
       aspect: "portrait",
       image: "/assets/work/sarva-sweet-1.jpg",
       videoUrl: "/assets/videos/work/sarva-sweet-1.mp4",
-      alt: "Sarva Sweets commercial campaign frame",
-      client: "Sarva Sweets",
+      alt: "Sarvaa Sweets commercial campaign frame",
+      client: "Sarvaa Sweets",
       location: "Erode, Tamil Nadu",
       role: "Cinematography & Colour Grading",
       summary: "Warm tactile commercial film celebrating traditional sweets and craft.",
@@ -308,14 +337,14 @@ export const siteContent = {
     },
     {
       id: "sarva-sweet-v8",
-      title: "Sarva Sweets — Festive Cut",
+      title: "Sarvaa Sweets — Festive Cut",
       category: "commercials",
       categoryLabel: "Ad Films & Commercials",
       aspect: "portrait",
       image: "/assets/work/sarva-sweet-v8.jpg",
       videoUrl: "/assets/videos/work/sarva-sweet-v8.mp4",
-      alt: "Sarva Sweets festive commercial frame",
-      client: "Sarva Sweets",
+      alt: "Sarvaa Sweets festive commercial frame",
+      client: "Sarvaa Sweets",
       location: "Erode, Tamil Nadu",
       role: "Direction, Edit & Grade",
       summary: "Crisp festive campaign cut built for high-retention brand storytelling.",
@@ -500,6 +529,99 @@ export const siteContent = {
     },
   ] as WorkItem[],
 
+  caseStudies: {
+    "Sarvaa Sweets": {
+      name: "SARVAA SWEETS",
+      subtitle: "Food Campaign & Creative Content Production",
+      industry: "Food & Confectionery",
+      production: "VARVIZ",
+      year: "2026",
+      brief:
+        "Showcase Sarvaa Sweets through visually appealing food cinematography, highlighting the craftsmanship, richness and traditional appeal of its sweets.",
+      approach:
+        "A blend of cinematic food visuals, detailed product shots, warm lighting, texture-focused compositions and engaging social media content.",
+    },
+    // ── DRAFTS below: written by VARVIZ from the existing project notes. Confirm industry,
+    //    year, brief & approach with each client before launch. ───────────────────────────
+    "Music Artist": {
+      name: "MUSIC ARTIST",
+      subtitle: "Artist Promotional Reel",
+      industry: "Music & Entertainment",
+      production: "VARVIZ",
+      year: "2026",
+      brief:
+        "Create a promotional reel that introduces the artist's personality and sound, built to grab attention and grow their audience on social platforms.",
+      approach:
+        "End-to-end production, direction and edit — moody, expressive lighting, performance-led close-ups, rhythmic cutting to the music and on-screen typography crafted for vertical-first viewing.",
+    },
+    CarzSpa: {
+      name: "CARZSPA",
+      subtitle: "Automotive Detailing Campaign & Social Content",
+      industry: "Automotive Care & Detailing",
+      production: "VARVIZ",
+      year: "2026",
+      brief:
+        "Present CarzSpa's detailing and ceramic-coating services as premium craft, building trust with car owners across Erode & Coimbatore.",
+      approach:
+        "A campaign series of high-gloss macro shots, studio and garage walkthroughs, founder-led storytelling and fast-paced reels that put surface finish and precision front and centre.",
+    },
+    REC: {
+      name: "REC",
+      subtitle: "Brand Commercial & Event Film Production",
+      industry: "Events & Entertainment",
+      production: "VARVIZ",
+      year: "2026",
+      brief:
+        "Produce a full-length brand commercial for REC that conveys the scale, atmosphere and crowd energy of its events.",
+      approach:
+        "Full production and post — wide establishing shots of the stage build, crowd and behind-the-scenes coverage, balanced with clean narrative pacing in the edit.",
+    },
+    Hira: {
+      name: "HIRA",
+      subtitle: "Creative Strategy, Fashion Films & Post Production",
+      industry: "Fashion & Ethnic Wear Retail",
+      production: "VARVIZ",
+      year: "2026",
+      brief:
+        "Shape a distinct visual identity for Hira's ethnic-wear collections and bring the in-store experience to life for a social-first audience.",
+      approach:
+        "Concept-led creative direction from script to screen — soft natural light, intimate fabric and detail shots, graceful model movement, finished with a custom colour pipeline and sound design.",
+    },
+    "Ero Men": {
+      name: "ERO MEN",
+      subtitle: "Menswear Brand Content Production",
+      industry: "Men's Fashion & Apparel",
+      production: "VARVIZ",
+      year: "2026",
+      brief:
+        "Build an always-on stream of menswear content that keeps Ero Men's collections visible and engaging on social media.",
+      approach:
+        "An ongoing content series of lookbook films and rhythmic reels — styled studio sets, confident movement and crisp edits that highlight fit, fabric and styling.",
+    },
+    "VARVIZ Production": {
+      name: "PRODUCT LAUNCH",
+      subtitle: "Social-First Product Film",
+      industry: "Consumer Products",
+      production: "VARVIZ",
+      year: "2026",
+      brief:
+        "Launch a new product with a short-form film designed to grab attention in the first seconds on mobile feeds.",
+      approach:
+        "Concept, shoot and edit in-house — relatable unboxing moments, tight close-ups and punchy pacing tailored for mobile-first attention.",
+    },
+    Kalinga: {
+      name: "KALINGA",
+      subtitle: "Editorial Film, Editing & Colour Grading",
+      industry: "Fashion & Apparel",
+      production: "VARVIZ",
+      year: "2026",
+      brief:
+        "Deliver a refined editorial film for Kalinga with a premium, filmic finish that elevates the brand's look.",
+      approach:
+        "Post-production led — precise editorial pacing, a monochrome and filmic colour grade, texture-rich detail shots and a polished sound mix for final delivery.",
+    },
+  } as Record<string, CaseStudy>,
+
   marqueeStills: [
     {
       id: "m1",
@@ -580,11 +702,15 @@ export const siteContent = {
     portraitAlt:
       "Arrshan — Founder of VARVIZ Studio, Entrepreneur and Cinematographer",
     portraitPlaceholderNote: "",
+    tagline: "Cinematographer & Filmmaker",
+    location: "Erode / Coimbatore",
+    heroBio:
+      "Arrshan is an entrepreneur and cinematographer based in Erode & Coimbatore, Tamil Nadu — and the founder of VARVIZ Studio. He builds brands through content: ad films, creative strategy, social-first brand content and post-production, with every frame shaped to hold attention.",
     bioLead:
-      "Founded by Arrshan — Entrepreneur & Cinematographer based in Erode & Coimbatore, Tamil Nadu, building brands through content.",
+      "Arrshan is an entrepreneur and cinematographer based in Erode & Coimbatore, Tamil Nadu — and the founder of VARVIZ Studio.",
     bioParagraphs: [
       "VARVIZ Studio operates at the intersection of marketing, business, and content. Whether directing ad films and commercials, shaping creative strategy, producing social-first brand content, or finishing in post-production, every frame is built to hold attention and grow brands.",
-      "From Macaw Fit, Kalinga, and Saarva Sweets to Planet B, Royal Embassy, TVS, and CarzSpa, our studio partners with ambitious brands and creators — DM for collaborations.",
+      "From Macaw Fit, Kalinga, and Sarvaa Sweets to Planet B, Royal Embassy, TVS, and CarzSpa, our studio partners with ambitious brands and creators — DM for collaborations.",
     ],
     stats: [
       { label: "FOUNDER", value: "Arrshan • Entrepreneur & Cinematographer" },
@@ -594,7 +720,7 @@ export const siteContent = {
     selectedClients: [
       "Macaw Fit",
       "Kalinga",
-      "Saarva Sweets",
+      "Sarvaa Sweets",
       "Planet B",
       "Royal Embassy",
       "Dream Wedding",
