@@ -62,7 +62,7 @@ export function BrandsSection() {
       aria-label="Brands We've Collaborated With"
       className="overflow-hidden bg-[#F2EFE6] py-20 text-[#101010] md:py-28"
     >
-      <div className="mx-auto mb-12 flex max-w-[1360px] flex-col items-center px-6 text-center">
+      <div data-reveal className="mx-auto mb-12 flex max-w-[1360px] flex-col items-center px-6 text-center">
         <p className="text-[11px] font-semibold tracking-[0.28em] text-[#4F5D34] uppercase">
           BRANDS WE&apos;VE COLLABORATED WITH
         </p>
@@ -72,7 +72,7 @@ export function BrandsSection() {
         {rows.map((row) => {
           const doubled = [...row.items, ...row.items];
           return (
-            <div key={row.id} className="marquee-row overflow-hidden">
+            <div key={row.id} data-reveal className="marquee-row overflow-hidden">
               <div
                 className={
                   row.direction === "left"

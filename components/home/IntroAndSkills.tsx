@@ -45,10 +45,10 @@ export function IntroAndSkills() {
     >
       {/* Editorial Intro Paragraph + Pill CTA matching reference */}
       <div className="mx-auto flex max-w-[820px] flex-col items-center px-6 pt-14 pb-20 text-center md:pt-20 md:pb-28">
-        <p className="text-[16px] leading-[1.7] font-medium text-[#F2EFE6]/70 md:text-[18px]">
+        <p data-reveal className="text-[16px] leading-[1.7] font-medium text-[#F2EFE6]/70 md:text-[18px]">
           {siteContent.intro.paragraph}
         </p>
-        <div className="mt-9">
+        <div data-reveal className="mt-9">
           <RollingButton
             href={siteContent.intro.ctaHref}
             label={siteContent.intro.ctaLabel}

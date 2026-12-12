@@ -68,13 +68,13 @@ export function FeaturedOverlapGallery() {
       gsap.set(wrappers.slice(1), { xPercent: 115 });
 
       const tl = gsap.timeline({
-        // cards keep moving briefly after scrolling stops (scrub)
         onUpdate: syncVideos,
         scrollTrigger: {
           trigger: sectionRef.current,
           start: "top top",
           end: "bottom bottom",
-          scrub: 0.6,
+          // Lenis already smooths the scroll; a second delay here makes the cards trail it
+          scrub: true,
         },
       });
 

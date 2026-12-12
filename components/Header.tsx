@@ -30,7 +30,7 @@ function BrandLogo({ isLight }: { isLight: boolean }) {
 
 export function Header() {
   const pathname = usePathname();
-  const { scrollToElement } = useSmoothScroll();
+  const { scrollToElement, scrollToTop } = useSmoothScroll();
   const [isLightTheme, setIsLightTheme] = useState(false);
   const [hasScrolled, setHasScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -82,18 +82,28 @@ export function Header() {
 
   const effectiveLight = isLightTheme && !mobileMenuOpen;
 
-  // A link to a section of the current page must scroll even when the URL already has that hash
-  const scrollToSection = (e: React.MouseEvent) => {
+  // Links to the current page scroll instead of doing nothing: to their section, or back to the top
+  const scrollWithinPage = (e: React.MouseEvent) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey) return; // opening in a new tab
     const href = (e.target as HTMLElement).closest("a")?.getAttribute("href");
-    const [path, hash] = href?.split("#") ?? [];
-    if (!hash || pathname !== (path || "/")) return;
+    if (!href?.startsWith("/")) return;
+    const [path, hash] = href.split("#");
+    if (pathname !== (path || "/")) return;
     e.preventDefault();
-    scrollToElement(`#${hash}`);
+    setMobileMenuOpen(false);
+    if (hash) {
+      scrollToElement(`#${hash}`);
+    } else {
+      // drop any #section so a reload stays at the top; keeps the Work filter
+      window.history.replaceState(null, "", pathname + window.location.search);
+      scrollToTop();
+    }
   };
 
   return (
     <>
       <header
+        onClickCapture={scrollWithinPage}
         className={`fixed top-0 left-0 right-0 z-50 h-[84px] transition-colors duration-300 ${
           hasScrolled && !mobileMenuOpen
             ? effectiveLight
@@ -114,7 +124,6 @@ export function Header() {
           {/* Desktop Navigation */}
           <nav
             aria-label="Primary Navigation"
-            onClickCapture={scrollToSection}
             className="hidden items-center gap-5 md:flex lg:gap-7 [&:has(a:hover)_a:not(:hover)]:opacity-40 [&:has(a:focus-visible)_a:not(:focus-visible)]:opacity-40"
           >
             {siteContent.navLinks.map((item, idx) => {
@@ -188,6 +197,7 @@ export function Header() {
         {mobileMenuOpen && (
           <motion.div
             id="mobile-navigation-drawer"
+            onClickCapture={scrollWithinPage}
             role="dialog"
             aria-modal="true"
             aria-label="Mobile Navigation"
@@ -197,7 +207,7 @@ export function Header() {
             transition={{ duration: 0.25 }}
             className="fixed inset-0 z-40 flex flex-col justify-between bg-[#101010] px-6 pt-28 pb-10 md:hidden"
           >
-            <nav aria-label="Mobile Navigation Links" onClickCapture={scrollToSection} className="flex flex-col gap-3">
+            <nav aria-label="Mobile Navigation Links" className="flex flex-col gap-3">
               {siteContent.navLinks.map((item, idx) => {
                 const isActive =
                   !item.href.includes("#") &&

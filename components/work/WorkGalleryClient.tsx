@@ -160,7 +160,7 @@ export function WorkGalleryClient() {
       <section className="mx-auto max-w-[1360px] px-5 pb-24 md:px-10 md:pb-32">
         <motion.div
           layout
-          className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
+          className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4"
         >
           <AnimatePresence mode="popLayout">
             {filteredItems.map((item, idx) => (
@@ -168,24 +168,28 @@ export function WorkGalleryClient() {
                 key={item.id}
                 layout
                 initial={{ opacity: 0, y: 18 }}
-                animate={{ opacity: 1, y: 0 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
                 exit={{ opacity: 0, scale: 0.96 }}
-                transition={{ duration: 0.3 }}
+                transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
                 className="group flex flex-col overflow-hidden rounded-[10px] border border-[#292929] bg-[#292929]/45"
               >
                 <button
                   type="button"
                   onClick={() => setSelectedItem(item)}
-                  className="relative aspect-[4/3] w-full overflow-hidden text-left"
+                  className="relative aspect-[9/16] w-full overflow-hidden text-left"
                   aria-label={`Open project details for ${item.title}`}
                 >
                   <Image
                     src={item.image}
                     alt={item.alt}
                     fill
-                    priority={idx < 3}
-                    sizes="(max-width: 640px) 94vw, (max-width: 1024px) 46vw, 420px"
-                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                    priority={idx < 4}
+                    sizes="(max-width: 640px) 94vw, (max-width: 1024px) 46vw, 310px"
+                    className={`object-cover transition-transform duration-700 ease-out group-hover:scale-105 ${
+                      // keeps the subject in frame when a widescreen still is cropped to 9:16
+                      item.aspect === "landscape" ? "object-[30%_center]" : ""
+                    }`}
                   />
                   <div
                     aria-hidden="true"
@@ -419,7 +423,7 @@ export function WorkGalleryClient() {
                             type="button"
                             onClick={() => setSelectedItem(rel)}
                             aria-label={`Play ${rel.title}`}
-                            className="group/rel relative block aspect-[4/5] w-full overflow-hidden rounded-[8px] border border-[#292929] text-left transition-colors hover:border-[#4F5D34]"
+                            className="group/rel relative block aspect-[9/16] w-full overflow-hidden rounded-[8px] border border-[#292929] text-left transition-colors hover:border-[#4F5D34]"
                           >
                             <Image
                               src={rel.image}

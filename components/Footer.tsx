@@ -20,7 +20,7 @@ export function Footer() {
     >
       {/* 3-Column Contact Info Strip matching reference rhythm */}
       <div className="mx-auto max-w-[1320px] px-6 py-16 md:px-10 md:py-20">
-        <div className="mb-12 flex justify-center">
+        <div data-reveal className="mb-12 flex justify-center">
           <Image
             src="/assets/logo/varviz-mark-dark.jpg"
             alt="VARVIZ"
@@ -30,7 +30,7 @@ export function Footer() {
           />
         </div>
         <div className="grid grid-cols-1 gap-10 text-center md:grid-cols-3 md:gap-8">
-          <div className="flex flex-col items-center gap-3">
+          <div data-reveal className="flex flex-col items-center gap-3">
             <Mail className="h-5 w-5 text-[#4F5D34]" aria-hidden="true" />
             <span className="text-[11px] font-medium tracking-[0.25em] text-[#F2EFE6]/55 uppercase">
               Email
@@ -43,7 +43,7 @@ export function Footer() {
             </a>
           </div>
 
-          <div className="flex flex-col items-center gap-3">
+          <div data-reveal className="flex flex-col items-center gap-3">
             <MapPin className="h-5 w-5 text-[#4F5D34]" aria-hidden="true" />
             <span className="text-[11px] font-medium tracking-[0.25em] text-[#F2EFE6]/55 uppercase">
               Location
@@ -53,7 +53,7 @@ export function Footer() {
             </p>
           </div>
 
-          <div className="flex flex-col items-center gap-3">
+          <div data-reveal className="flex flex-col items-center gap-3">
             <Phone className="h-5 w-5 text-[#4F5D34]" aria-hidden="true" />
             <span className="text-[11px] font-medium tracking-[0.25em] text-[#F2EFE6]/55 uppercase">
               Phone / WhatsApp
@@ -70,12 +70,12 @@ export function Footer() {
 
       {/* Slim Bottom Footer Bar */}
       <div className="border-t border-[#292929]">
-        <div className="mx-auto flex max-w-[1440px] flex-col items-center justify-between gap-4 px-5 py-7 text-[13px] font-medium text-[#F2EFE6]/80 md:flex-row md:px-10">
+        <div className="mx-auto grid max-w-[1440px] grid-cols-1 items-center justify-items-center gap-4 px-5 py-7 text-[13px] font-medium text-[#F2EFE6]/80 md:grid-cols-[1fr_auto_1fr] md:px-10">
           {/* Left: Back to Top */}
           <button
             type="button"
             onClick={scrollToTop}
-            className="rolling-trigger group inline-flex items-center gap-2 text-[#F2EFE6]/80 transition-colors hover:text-[#F2EFE6]"
+            className="rolling-trigger group inline-flex items-center gap-2 md:justify-self-start text-[#F2EFE6]/80 transition-colors hover:text-[#F2EFE6]"
             aria-label="Scroll back to top"
           >
             <ChevronUp
@@ -93,12 +93,12 @@ export function Footer() {
 
           {/* Right: Follow Us hover-reveal */}
           <div
-            className="relative flex items-center gap-3"
+            className="relative flex items-center gap-3 md:justify-self-end"
             onMouseEnter={() => setSocialsOpen(true)}
             onMouseLeave={() => setSocialsOpen(false)}
           >
             <div
-              className={`hidden items-center gap-4 transition-all duration-300 md:flex ${
+              className={`hidden items-center gap-4 transition-all duration-300 md:absolute md:right-0 md:flex ${
                 socialsOpen
                   ? "translate-y-0 opacity-100"
                   : "pointer-events-none translate-y-2 opacity-0"
@@ -126,7 +126,7 @@ export function Footer() {
               onClick={() => setSocialsOpen((v) => !v)}
               aria-expanded={socialsOpen}
               className={`rolling-trigger inline-flex items-center gap-2 text-[#F2EFE6]/85 transition-opacity duration-200 hover:text-[#F2EFE6] ${
-                socialsOpen ? "md:hidden" : ""
+                socialsOpen ? "md:invisible" : ""
               }`}
             >
               <RollingText label="Follow Us" />
