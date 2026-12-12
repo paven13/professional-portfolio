@@ -5,7 +5,7 @@ import { WorkGalleryClient } from "@/components/work/WorkGalleryClient";
 export const metadata: Metadata = {
   title: "Work",
   description:
-    "Explore visual production projects by VARVIZ across Short Films, Commercials, Weddings, Music Videos, Automotive, Fashion & Reels.",
+    "Films and reels by VARVIZ for HIRA, Kalinga, Macaw Fit, Rajesh Jewellery, REC, Royal Embassy, Sarvaa Sweets, TVS, CarzSpa and Ero Men.",
 };
 
 export default function WorkPage() {

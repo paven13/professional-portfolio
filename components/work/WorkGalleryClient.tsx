@@ -18,14 +18,14 @@ import { siteContent, type CategorySlug, type WorkItem } from "@/data/content";
 export function WorkGalleryClient() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const paramCategory = searchParams.get("category") ?? "all";
+  const paramCategory = searchParams.get("category") ?? "best";
 
   const validSlugs = useMemo(
     () => new Set<string>(siteContent.workCategories.map((c) => c.slug)),
     []
   );
 
-  const activeCategory = validSlugs.has(paramCategory) ? paramCategory : "all";
+  const activeCategory = validSlugs.has(paramCategory) ? paramCategory : "best";
 
   // The open project lives in the URL (?project=id) so a specific video can be shared.
   const selectedId = searchParams.get("project");
@@ -42,18 +42,13 @@ export function WorkGalleryClient() {
   }, []);
 
   const filteredItems = useMemo(() => {
-    if (activeCategory === "all") return siteContent.workItems;
     return siteContent.workItems.filter(
       (item) => item.category === (activeCategory as CategorySlug)
     );
   }, [activeCategory]);
 
   const handleCategoryChange = (slug: string) => {
-    if (slug === "all") {
-      router.replace("/work", { scroll: false });
-    } else {
-      router.replace(`/work?category=${slug}`, { scroll: false });
-    }
+    router.replace(`/work?category=${slug}`, { scroll: false });
   };
 
   // Prev/next walks the current filter; if a related pick sits outside it, walk the full archive.
@@ -124,16 +119,12 @@ export function WorkGalleryClient() {
     <div data-header-theme="dark" className="min-h-screen bg-[#101010] text-[#F2EFE6]">
       {/* Editorial Header */}
       <section className="mx-auto max-w-[1360px] px-5 pt-32 pb-10 md:px-10 md:pt-40 md:pb-14">
-        <p className="inline-flex items-center rounded-full bg-[#4F5D34] px-3 py-0.5 text-[11px] font-medium tracking-[0.28em] text-[#F2EFE6] uppercase">
-          SELECTED ARCHIVE
-        </p>
-        <div className="mt-2 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <h1 className="font-display text-[clamp(3rem,8vw,6rem)] leading-[0.94] font-normal uppercase tracking-[0.04em] text-[#F2EFE6]">
             <StretchDisplayText text="WORK" />
           </h1>
           <p className="max-w-[440px] text-sm leading-relaxed text-[#F2EFE6]/65">
-            Curated frames across short films, brand commercials, weddings,
-            music videos, automotive rollers, and studio content.
+            Films and reels made with the brands we&apos;ve collaborated with.
           </p>
         </div>
 
@@ -275,7 +266,9 @@ export function WorkGalleryClient() {
               exit={{ opacity: 0, y: 12, scale: 0.98 }}
               transition={{ duration: 0.25 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative flex w-full max-w-[1080px] flex-col overflow-hidden border-[#292929] bg-[#101010] shadow-2xl md:h-[min(86vh,820px)] md:flex-row md:rounded-[14px] md:border"
+              className={`relative flex w-full max-w-[1080px] flex-col overflow-hidden border-[#292929] bg-[#101010] shadow-2xl md:h-[min(86vh,820px)] md:rounded-[14px] md:border ${
+                selectedItem.aspect === "landscape" ? "md:overflow-y-auto" : "md:flex-row"
+              }`}
             >
               {/* Close button */}
               <button
@@ -288,8 +281,16 @@ export function WorkGalleryClient() {
               </button>
 
               {/* Video column */}
-              <div className="relative flex shrink-0 items-center justify-center bg-black md:h-full md:aspect-[9/16]">
-                <div className="relative aspect-[9/16] max-h-[78svh] w-full md:h-full md:max-h-none">
+              <div
+                className={`relative flex shrink-0 items-center justify-center bg-black ${
+                  selectedItem.aspect === "landscape" ? "" : "md:h-full md:aspect-[9/16]"
+                }`}
+              >
+                <div
+                  className={`relative max-h-[78svh] w-full ${
+                    selectedItem.aspect === "landscape" ? "aspect-video" : "aspect-[9/16] md:h-full md:max-h-none"
+                  }`}
+                >
                   {selectedItem.videoUrl ? (
                     <video
                       key={selectedItem.videoUrl}
@@ -319,7 +320,9 @@ export function WorkGalleryClient() {
                 initial={{ opacity: 0, x: 12 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-                className="flex min-w-0 flex-1 flex-col gap-6 p-6 md:overflow-y-auto md:p-9"
+                className={`flex min-w-0 flex-col gap-6 p-6 md:p-9 ${
+                  selectedItem.aspect === "landscape" ? "" : "flex-1 md:overflow-y-auto"
+                }`}
               >
                 <div className="flex items-center justify-between gap-4 pr-12 md:pr-14">
                   <span className="inline-flex rounded-full bg-[#4F5D34] px-3 py-1 text-[10px] font-medium tracking-[0.22em] text-[#F2EFE6] uppercase">
@@ -388,7 +391,7 @@ export function WorkGalleryClient() {
                     href="/contact"
                     className="inline-flex items-center gap-2 rounded-full bg-[#F2EFE6] px-5 py-2.5 text-xs font-medium tracking-wider text-[#101010] uppercase transition-colors hover:bg-[#4F5D34] hover:text-[#F2EFE6]"
                   >
-                    Start a similar project
+                    Grow with us
                     <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </Link>
                   {selectedItem.instagramUrl && (

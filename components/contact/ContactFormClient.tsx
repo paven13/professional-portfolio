@@ -24,18 +24,10 @@ export function ContactFormClient() {
     setStatus("submitting");
     setFeedback("");
 
-    const formspreeUrl = process.env.NEXT_PUBLIC_FORMSPREE_ENDPOINT;
-    const useClientFormspree =
-      Boolean(formspreeUrl) && !formspreeUrl?.includes("your-form-id");
-
     try {
-      const endpoint = useClientFormspree ? formspreeUrl! : "/api/contact";
-      const res = await fetch(endpoint, {
+      const res = await fetch("/api/contact", {
         method: "POST",
-        headers: {
-          Accept: "application/json",
-          "Content-Type": "application/json",
-        },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ name, email, projectType, message }),
       });
 

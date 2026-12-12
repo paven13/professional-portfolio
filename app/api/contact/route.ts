@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { siteContent } from "@/data/content";
 
 interface ContactPayload {
   name?: string;
@@ -30,82 +31,38 @@ export async function POST(req: Request) {
       );
     }
 
-    // 1. Optional Resend integration via RESEND_API_KEY
-    const resendKey = process.env.RESEND_API_KEY;
-    const toEmail = process.env.CONTACT_TO_EMAIL;
-    const fromEmail =
-      process.env.CONTACT_FROM_EMAIL || "Portfolio Inquiry <onboarding@resend.dev>";
-
-    if (resendKey && toEmail) {
-      const resendRes = await fetch("https://api.resend.com/emails", {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${resendKey}`,
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          from: fromEmail,
-          to: [toEmail],
-          reply_to: email,
-          subject: `[Portfolio Inquiry] ${projectType} — ${name}`,
-          text: `Name: ${name}\nEmail: ${email}\nProject Type: ${projectType}\n\nMessage:\n${message}`,
-        }),
-      });
-
-      if (!resendRes.ok) {
-        const errorText = await resendRes.text();
-        return NextResponse.json(
-          { error: `Email delivery failed: ${errorText}` },
-          { status: 502 }
-        );
-      }
-
-      return NextResponse.json({
-        ok: true,
-        provider: "resend",
-        message: "Thank you — your project inquiry has been sent.",
-      });
+    const { formId, entries } = siteContent.contact.googleForm;
+    if (!formId) {
+      return NextResponse.json(
+        { error: "The form isn't connected yet. Please reach out on WhatsApp or email." },
+        { status: 503 }
+      );
     }
 
-    // 2. Fallback Formspree server proxy if configured without NEXT_PUBLIC_ prefix
-    const formspreeEndpoint = process.env.NEXT_PUBLIC_FORMSPREE_ENDPOINT;
-    if (
-      formspreeEndpoint &&
-      !formspreeEndpoint.includes("your-form-id")
-    ) {
-      const fsRes = await fetch(formspreeEndpoint, {
-        method: "POST",
-        headers: {
-          Accept: "application/json",
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ name, email, projectType, message }),
-      });
-
-      if (!fsRes.ok) {
-        return NextResponse.json(
-          { error: "Formspree submission failed. Please try DM or WhatsApp." },
-          { status: 502 }
-        );
-      }
-
-      return NextResponse.json({
-        ok: true,
-        provider: "formspree",
-        message: "Thank you — your project inquiry has been sent.",
-      });
-    }
-
-    // 3. Unconfigured environment mode (clear guidance, no silent fake success)
-    return NextResponse.json(
+    const formRes = await fetch(
+      `https://docs.google.com/forms/d/e/${formId}/formResponse`,
       {
-        ok: false,
-        needsConfig: true,
-        error:
-          "Contact form endpoint is not configured yet. Set NEXT_PUBLIC_FORMSPREE_ENDPOINT or RESEND_API_KEY in .env.local, or reach out via Instagram DM / WhatsApp.",
-      },
-      { status: 503 }
+        method: "POST",
+        body: new URLSearchParams([
+          [entries.name, name],
+          [entries.email, email],
+          [entries.projectType, projectType],
+          [entries.message, message],
+        ]),
+      }
     );
+
+    if (!formRes.ok) {
+      return NextResponse.json(
+        { error: "Could not send right now. Please reach out on WhatsApp or email." },
+        { status: 502 }
+      );
+    }
+
+    return NextResponse.json({
+      ok: true,
+      message: "Thank you — your project inquiry has been sent.",
+    });
   } catch {
     return NextResponse.json(
       { error: "Invalid request payload." },

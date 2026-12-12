@@ -1,8 +1,7 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
+import React, { useCallback, useEffect, useRef } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -16,6 +15,44 @@ export function FeaturedOverlapGallery() {
   const { reducedMotion } = useSmoothScroll();
   const categories = siteContent.featuredCategories;
 
+  // Only the clips of cards actually on screen play; the rest stay on their poster
+  const syncVideos = useCallback(() => {
+    const links = Array.from(
+      sectionRef.current?.querySelectorAll<HTMLElement>(".overlap-card-inner") ?? []
+    );
+    const rects = links.map((el) => el.getBoundingClientRect());
+    links.forEach((link, i) => {
+      const r = rects[i];
+      const next = rects[i + 1];
+      const onScreen =
+        r.top < window.innerHeight && r.bottom > 0 && r.left < window.innerWidth;
+      const covered =
+        !!next &&
+        next.left <= r.left + 1 &&
+        next.top <= r.top + 1 &&
+        next.bottom >= r.bottom - 1;
+      link.querySelectorAll("video").forEach((video) => {
+        // offsetParent is null for the side panels hidden on mobile
+        if (onScreen && !covered && video.offsetParent) {
+          if (video.paused) video.play().catch(() => {});
+        } else if (!video.paused) {
+          video.pause();
+        }
+      });
+    });
+  }, []);
+
+  useEffect(() => {
+    if (reducedMotion) return;
+    syncVideos();
+    window.addEventListener("scroll", syncVideos, { passive: true });
+    window.addEventListener("resize", syncVideos);
+    return () => {
+      window.removeEventListener("scroll", syncVideos);
+      window.removeEventListener("resize", syncVideos);
+    };
+  }, [reducedMotion, syncVideos]);
+
   useEffect(() => {
     if (reducedMotion || !sectionRef.current) return;
 
@@ -27,6 +64,8 @@ export function FeaturedOverlapGallery() {
       gsap.set(wrappers.slice(1), { xPercent: 115 });
 
       const tl = gsap.timeline({
+        // cards keep moving briefly after scrolling stops (scrub)
+        onUpdate: syncVideos,
         scrollTrigger: {
           trigger: sectionRef.current,
           start: "top top",
@@ -59,7 +98,7 @@ export function FeaturedOverlapGallery() {
     }, sectionRef);
 
     return () => ctx.revert();
-  }, [reducedMotion]);
+  }, [reducedMotion, syncVideos]);
 
   return (
     <section
@@ -103,29 +142,19 @@ export function FeaturedOverlapGallery() {
                 className="overlap-card-inner group relative block h-full w-full overflow-hidden rounded-[10px] border border-[#292929] bg-[#292929] shadow-2xl"
                 aria-label={`Explore ${cat.title} projects`}
               >
-                {/* Mobile: one full portrait still */}
-                <div className="absolute inset-0 md:hidden">
-                  <Image
-                    src={cat.image}
-                    alt={cat.alt}
-                    fill
-                    priority={idx === 0}
-                    sizes="94vw"
-                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-                  />
-                </div>
-
-                {/* Desktop: three portrait stills side by side, each at native sharpness */}
-                <div className="absolute inset-0 hidden grid-cols-3 gap-[3px] bg-[#101010] md:grid">
+                {/* Mobile: the first panel only. Desktop: three side by side, each at native sharpness */}
+                <div className="absolute inset-0 grid gap-[3px] bg-[#101010] md:grid-cols-3">
                   {cat.frames.map((src, fIdx) => (
-                    <div key={src} className="relative overflow-hidden">
-                      <Image
+                    <div key={src} className={`relative overflow-hidden ${fIdx > 0 ? "hidden md:block" : ""}`}>
+                      <video
                         src={src}
-                        alt={fIdx === 1 ? cat.alt : ""}
-                        fill
-                        priority={idx === 0}
-                        sizes="(max-width: 1440px) 34vw, 460px"
-                        className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                        poster={src.replace(".mp4", ".webp")}
+                        muted
+                        loop
+                        playsInline
+                        preload="none"
+                        aria-hidden="true"
+                        className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                       />
                     </div>
                   ))}

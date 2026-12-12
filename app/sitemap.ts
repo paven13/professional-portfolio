@@ -4,7 +4,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl =
     process.env.NEXT_PUBLIC_SITE_URL || "https://varviz-studio.vercel.app";
 
-  const routes = ["", "/work", "/about", "/contact"];
+  const routes = ["", "/work", "/about", "/process", "/contact"];
   return routes.map((route) => ({
     url: `${baseUrl}${route}`,
     lastModified: new Date(),

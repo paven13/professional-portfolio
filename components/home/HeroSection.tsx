@@ -1,9 +1,11 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
-import { ChevronDown } from "lucide-react";
+import Link from "next/link";
+import { ArrowUpRight, ChevronDown } from "lucide-react";
 import gsap from "gsap";
 import { siteContent } from "@/data/content";
+import { RollingText } from "../RollingUI";
 import { StretchDisplayText } from "../StretchDisplayText";
 import { useSmoothScroll } from "../SmoothScrollProvider";
 
@@ -38,9 +40,15 @@ export function HeroSection() {
 
       {/* Center Lockup */}
       <div className="mx-auto flex w-full max-w-[1360px] flex-col items-center text-center">
-        <p className="hero-stagger mb-3 inline-flex items-center rounded-full border border-[#4F5D34] bg-[#4F5D34]/20 px-4 py-1 text-[11px] font-medium tracking-[0.34em] text-[#F2EFE6] uppercase md:text-xs">
-          {siteContent.hero.subTagline}
-        </p>
+        <div className="hero-stagger mb-5">
+          <Link
+            href={siteContent.hero.cta.href}
+            className="rolling-trigger inline-flex items-center gap-2 rounded-full bg-[#4F5D34] px-6 py-2.5 text-xs font-semibold tracking-[0.2em] text-[#F2EFE6] uppercase transition-colors hover:bg-[#617340] md:text-[13px]"
+          >
+            <RollingText label={siteContent.hero.cta.label} />
+            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </Link>
+        </div>
 
         <h1 className="hero-stagger font-display select-none text-[clamp(4.2rem,14vw,12rem)] leading-[0.88] font-normal uppercase tracking-[0.04em] text-[#F2EFE6]">
           <StretchDisplayText text={siteContent.hero.wordmark} />
@@ -48,7 +56,7 @@ export function HeroSection() {
 
         <div className="hero-stagger mt-6 max-w-[680px] space-y-1.5 text-[13px] font-normal tracking-[0.12em] text-[#F2EFE6]/65 uppercase md:mt-8 md:text-[15px]">
           {siteContent.hero.taglineLines.map((line) => (
-            <p key={line}>{line}</p>
+            <p key={line} className="text-balance">{line}</p>
           ))}
         </div>
       </div>

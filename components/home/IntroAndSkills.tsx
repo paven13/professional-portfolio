@@ -40,7 +40,6 @@ export function IntroAndSkills() {
 
   return (
     <section
-      id="services"
       data-header-theme="dark"
       className="bg-[#101010] text-[#F2EFE6]"
     >
@@ -60,7 +59,8 @@ export function IntroAndSkills() {
       {/* Scroll-Illuminated Skills List Rotator */}
       <div
         ref={skillsWrapperRef}
-        className="relative mx-auto max-w-[1360px] px-4 pt-6 pb-24 md:px-8 md:pb-32"
+        id="services"
+        className="relative scroll-mt-[72px] mx-auto max-w-[1360px] px-4 pt-6 pb-24 md:px-8 md:pb-32"
       >
         <div className="sticky top-24 z-10 mb-8 flex justify-center">
           <span className="rounded-full border border-[#4F5D34] bg-[#292929]/90 px-4 py-1.5 text-[11px] font-medium tracking-[0.28em] text-[#F2EFE6] uppercase backdrop-blur-sm">

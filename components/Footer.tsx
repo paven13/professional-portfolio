@@ -22,8 +22,8 @@ export function Footer() {
       <div className="mx-auto max-w-[1320px] px-6 py-16 md:px-10 md:py-20">
         <div className="mb-12 flex justify-center">
           <Image
-            src="/assets/logo/varviz-full.jpg"
-            alt="VARVIZ films."
+            src="/assets/logo/varviz-mark-dark.jpg"
+            alt="VARVIZ"
             width={84}
             height={84}
             className="h-20 w-20 rounded-full object-cover ring-1 ring-[#292929]"

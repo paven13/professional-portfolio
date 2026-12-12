@@ -6,7 +6,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { siteContent } from "@/data/content";
-import { RollingLink } from "./RollingUI";
+import { RollingLink, RollingText } from "./RollingUI";
+import { useSmoothScroll } from "./SmoothScrollProvider";
 
 function BrandLogo({ isLight }: { isLight: boolean }) {
   return (
@@ -29,6 +30,7 @@ function BrandLogo({ isLight }: { isLight: boolean }) {
 
 export function Header() {
   const pathname = usePathname();
+  const { scrollToElement } = useSmoothScroll();
   const [isLightTheme, setIsLightTheme] = useState(false);
   const [hasScrolled, setHasScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -80,6 +82,15 @@ export function Header() {
 
   const effectiveLight = isLightTheme && !mobileMenuOpen;
 
+  // A link to a section of the current page must scroll even when the URL already has that hash
+  const scrollToSection = (e: React.MouseEvent) => {
+    const href = (e.target as HTMLElement).closest("a")?.getAttribute("href");
+    const [path, hash] = href?.split("#") ?? [];
+    if (!hash || pathname !== (path || "/")) return;
+    e.preventDefault();
+    scrollToElement(`#${hash}`);
+  };
+
   return (
     <>
       <header
@@ -103,6 +114,7 @@ export function Header() {
           {/* Desktop Navigation */}
           <nav
             aria-label="Primary Navigation"
+            onClickCapture={scrollToSection}
             className="hidden items-center gap-5 md:flex lg:gap-7 [&:has(a:hover)_a:not(:hover)]:opacity-40 [&:has(a:focus-visible)_a:not(:focus-visible)]:opacity-40"
           >
             {siteContent.navLinks.map((item, idx) => {
@@ -113,7 +125,7 @@ export function Header() {
                   : pathname.startsWith(item.href));
               return (
                 <React.Fragment key={item.label}>
-                  {idx > 0 && (
+                  {idx > 0 && !item.bold && (
                     <span
                       aria-hidden="true"
                       className={`select-none text-xs ${
@@ -123,18 +135,26 @@ export function Header() {
                       ·
                     </span>
                   )}
-                  <RollingLink
-                    href={item.href}
-                    label={item.label}
-                    active={isActive}
-                    className={`transition-[color,opacity] duration-200 ${
-                      item.bold ? "font-semibold" : "font-normal"
-                    } ${
-                      effectiveLight
-                        ? "text-[#101010] hover:text-[#101010]"
-                        : "text-[#F2EFE6] hover:text-[#F2EFE6]"
-                    }`}
-                  />
+                  {item.bold ? (
+                    <Link
+                      href={item.href}
+                      aria-current={isActive ? "page" : undefined}
+                      className="rolling-trigger inline-flex items-center rounded-full bg-[#4F5D34] px-5 py-2.5 text-sm font-semibold tracking-wide text-[#F2EFE6] transition-[background-color,opacity] duration-200 hover:bg-[#617340]"
+                    >
+                      <RollingText label={item.label} />
+                    </Link>
+                  ) : (
+                    <RollingLink
+                      href={item.href}
+                      label={item.label}
+                      active={isActive}
+                      className={`font-normal transition-[color,opacity] duration-200 ${
+                        effectiveLight
+                          ? "text-[#101010] hover:text-[#101010]"
+                          : "text-[#F2EFE6] hover:text-[#F2EFE6]"
+                      }`}
+                    />
+                  )}
                 </React.Fragment>
               );
             })}
@@ -177,7 +197,7 @@ export function Header() {
             transition={{ duration: 0.25 }}
             className="fixed inset-0 z-40 flex flex-col justify-between bg-[#101010] px-6 pt-28 pb-10 md:hidden"
           >
-            <nav aria-label="Mobile Navigation Links" className="flex flex-col gap-3">
+            <nav aria-label="Mobile Navigation Links" onClickCapture={scrollToSection} className="flex flex-col gap-3">
               {siteContent.navLinks.map((item, idx) => {
                 const isActive =
                   !item.href.includes("#") &&
@@ -194,11 +214,15 @@ export function Header() {
                     <Link
                       href={item.href}
                       onClick={() => setMobileMenuOpen(false)}
-                      className={`font-display block text-[32px] leading-[1.08] font-bold tracking-tight uppercase transition-colors ${
-                        isActive
-                          ? "text-[#4F5D34]"
-                          : "text-[#F2EFE6] hover:text-[#4F5D34]"
-                      }`}
+                      className={
+                        item.bold
+                          ? "mt-3 inline-block rounded-full bg-[#4F5D34] px-7 py-3 text-sm font-semibold tracking-[0.16em] text-[#F2EFE6] uppercase"
+                          : `font-display block text-[32px] leading-[1.08] font-bold tracking-tight uppercase transition-colors ${
+                              isActive
+                                ? "text-[#4F5D34]"
+                                : "text-[#F2EFE6] hover:text-[#4F5D34]"
+                            }`
+                      }
                     >
                       {item.label}
                     </Link>
