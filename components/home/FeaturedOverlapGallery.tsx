@@ -21,6 +21,13 @@ export function FeaturedOverlapGallery() {
       sectionRef.current?.querySelectorAll<HTMLElement>(".overlap-card-inner") ?? []
     );
     const rects = links.map((el) => el.getBoundingClientRect());
+    // start downloading a card's clips (and the next card's) before they are needed
+    const preload = (link?: HTMLElement) =>
+      link?.querySelectorAll("video").forEach((video) => {
+        if (video.preload === "auto" || !video.offsetParent) return;
+        video.preload = "auto";
+        if (video.paused && video.readyState === 0) video.load();
+      });
     links.forEach((link, i) => {
       const r = rects[i];
       const next = rects[i + 1];
@@ -31,6 +38,14 @@ export function FeaturedOverlapGallery() {
         next.left <= r.left + 1 &&
         next.top <= r.top + 1 &&
         next.bottom >= r.bottom - 1;
+      const near =
+        r.top < window.innerHeight * 2 &&
+        r.bottom > -window.innerHeight &&
+        r.left < window.innerWidth;
+      if (near && !covered) {
+        preload(link);
+        preload(links[i + 1]);
+      }
       link.querySelectorAll("video").forEach((video) => {
         // offsetParent is null for the side panels hidden on mobile
         if (onScreen && !covered && video.offsetParent) {
@@ -41,17 +56,6 @@ export function FeaturedOverlapGallery() {
       });
     });
   }, []);
-
-  useEffect(() => {
-    if (reducedMotion) return;
-    syncVideos();
-    window.addEventListener("scroll", syncVideos, { passive: true });
-    window.addEventListener("resize", syncVideos);
-    return () => {
-      window.removeEventListener("scroll", syncVideos);
-      window.removeEventListener("resize", syncVideos);
-    };
-  }, [reducedMotion, syncVideos]);
 
   useEffect(() => {
     if (reducedMotion || !sectionRef.current) return;
@@ -98,6 +102,18 @@ export function FeaturedOverlapGallery() {
     }, sectionRef);
 
     return () => ctx.revert();
+  }, [reducedMotion, syncVideos]);
+
+  // runs after the effect above, once the waiting cards have been moved aside
+  useEffect(() => {
+    if (reducedMotion) return;
+    syncVideos();
+    window.addEventListener("scroll", syncVideos, { passive: true });
+    window.addEventListener("resize", syncVideos);
+    return () => {
+      window.removeEventListener("scroll", syncVideos);
+      window.removeEventListener("resize", syncVideos);
+    };
   }, [reducedMotion, syncVideos]);
 
   return (

@@ -133,6 +133,26 @@ body {
   animation-play-state: paused;
 }
 
+/* Home hero entrance */
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(36px);
+  }
+}
+
+@layer components {
+  .hero-stagger {
+    animation: hero-rise 0.9s cubic-bezier(0.215, 0.61, 0.355, 1) backwards;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-stagger {
+    animation: none;
+  }
+}
+
 /* Accessible focus style */
 a:focus-visible,
 button:focus-visible,

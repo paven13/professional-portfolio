@@ -62,7 +62,20 @@ export function SmoothScrollProvider({
     gsap.ticker.add(rafCallback);
     gsap.ticker.lagSmoothing(0);
 
+    // A glide still in progress would carry on into the next page, so end it when navigating
+    const endGlide = () => {
+      lenis.stop();
+      lenis.start();
+    };
+    const onLinkClick = (e: MouseEvent) => {
+      if ((e.target as Element).closest?.('a[href^="/"]')) endGlide();
+    };
+    window.addEventListener("click", onLinkClick, true);
+    window.addEventListener("popstate", endGlide);
+
     return () => {
+      window.removeEventListener("click", onLinkClick, true);
+      window.removeEventListener("popstate", endGlide);
       gsap.ticker.remove(rafCallback);
       lenis.destroy();
       lenisRef.current = null;
